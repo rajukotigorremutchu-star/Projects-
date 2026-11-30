@@ -1,0 +1,120 @@
+{
+  "contract": "orders",
+  "ok": false,
+  "rows": 9,
+  "schema_errors": [],
+  "violations": [
+    {
+      "rule": "max",
+      "column": "amount",
+      "count": 1,
+      "examples": [
+        {
+          "line": 10,
+          "value": "10000.01"
+        }
+      ]
+    },
+    {
+      "rule": "min",
+      "column": "amount",
+      "count": 1,
+      "examples": [
+        {
+          "line": 7,
+          "value": "-3.00"
+        }
+      ]
+    },
+    {
+      "rule": "type",
+      "column": "amount",
+      "count": 1,
+      "examples": [
+        {
+          "line": 9,
+          "value": "abc"
+        }
+      ]
+    },
+    {
+      "rule": "not_null",
+      "column": "customer_id",
+      "count": 1,
+      "examples": [
+        {
+          "line": 7,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "rule": "pattern",
+      "column": "email",
+      "count": 1,
+      "examples": [
+        {
+          "line": 5,
+          "value": "dana@example"
+        }
+      ]
+    },
+    {
+      "rule": "type",
+      "column": "is_gift",
+      "count": 1,
+      "examples": [
+        {
+          "line": 8,
+          "value": "maybe"
+        }
+      ]
+    },
+    {
+      "rule": "min",
+      "column": "order_date",
+      "count": 1,
+      "examples": [
+        {
+          "line": 9,
+          "value": "2025-12-31"
+        }
+      ]
+    },
+    {
+      "rule": "type",
+      "column": "order_date",
+      "count": 1,
+      "examples": [
+        {
+          "line": 10,
+          "value": "2026-13-01"
+        }
+      ]
+    },
+    {
+      "rule": "primary_key_duplicate",
+      "column": "order_id",
+      "count": 1,
+      "examples": [
+        {
+          "line": 8,
+          "value": [
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "allowed",
+      "column": "status",
+      "count": 1,
+      "examples": [
+        {
+          "line": 6,
+          "value": "refunded"
+        }
+      ]
+    }
+  ]
+}

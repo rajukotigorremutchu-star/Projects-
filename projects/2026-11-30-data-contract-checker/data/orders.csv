@@ -1,0 +1,10 @@
+order_id,customer_id,email,status,amount,is_gift,order_date
+1,101,ana@example.com,new,25.00,false,2026-11-01
+2,102,ben@example.com,paid,120.50,true,2026-11-02
+3,103,,shipped,9.99,,2026-11-03
+4,104,dana@example,paid,40.00,no,2026-11-04
+5,105,eli@example.com,refunded,15.00,false,2026-11-05
+6,,fay@example.com,new,-3.00,false,2026-11-06
+6,107,gus@example.com,new,30.00,maybe,2026-11-07
+8,108,hal@example.com,cancelled,abc,false,2025-12-31
+9,109,ivy@example.com,paid,10000.01,false,2026-13-01
