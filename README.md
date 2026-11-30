@@ -18,3 +18,4 @@ Daily portfolio projects across data engineering, software engineering, and AI/M
 | 2026-11-10 | [Rate Limiter Middleware (FastAPI, 4 algorithms, simulation)](projects/2026-11-10-rate-limiter-middleware/) | Software engineering |
 | 2026-11-30 | [contractcheck — CSV data contract checker (stdlib only)](projects/2026-11-30-data-contract-checker/) | Data engineering |
 | 2026-11-30 | [jsonguard — parse, repair and validate LLM JSON output (stdlib only)](projects/2026-11-30-llm-json-guard/) | AI applications |
+| 2026-11-30 | [bidengine — privacy-preserving real-time ad bidding with contextual relevance (Kafka, Flink, Redis, embeddings, Testcontainers)](projects/2026-11-30-private-ad-bidding-engine/) | Data + software + AI |

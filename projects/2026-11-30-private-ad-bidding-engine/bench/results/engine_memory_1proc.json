@@ -1,0 +1,17 @@
+{
+  "mode": "in-process engine (no HTTP)",
+  "store": "memory",
+  "procs": 1,
+  "ads": 2000,
+  "requests": 20000,
+  "throughput_qps": 2585.8,
+  "latency_ms": {
+    "p50": 0.342,
+    "p90": 0.499,
+    "p99": 0.726,
+    "p999": 1.194
+  },
+  "cpu": "x86_64",
+  "cpu_count": 4,
+  "python": "3.13.18"
+}

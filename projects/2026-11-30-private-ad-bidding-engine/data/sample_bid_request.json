@@ -1,0 +1,26 @@
+{
+  "request_id": "req-demo-1",
+  "slot_id": "inline",
+  "floor_cpm": 0.5,
+  "page": {
+    "url": "https://blog.example.com/running/marathon-training?utm_source=newsletter&uid=99812",
+    "title": "Marathon training plan",
+    "text": "How to pick running shoes with enough cushioning for your first marathon. Questions? Email jane@example.com or call +1 415 555 0100."
+  },
+  "geo": {
+    "country": "US",
+    "lat": 40.71,
+    "lon": -74.0
+  },
+  "device": {
+    "type": "mobile",
+    "ua": "Mozilla/5.0"
+  },
+  "user": {
+    "id": "publisher-user-8812",
+    "consent": true,
+    "age": 29,
+    "email": "jane@example.com"
+  },
+  "ip": "203.0.113.7"
+}

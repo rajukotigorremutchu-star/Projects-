@@ -1,0 +1,22 @@
+{
+  "target_qps": 1000.0,
+  "achieved_qps": 999.6,
+  "sent": 60000,
+  "ok": 60000,
+  "errors": 0,
+  "duration_s": 60.02,
+  "latency_ms": {
+    "p50": 4.28,
+    "p90": 24.16,
+    "p99": 131.26,
+    "p999": 267.6,
+    "max": 677.31
+  },
+  "slo": {
+    "p99_ms": 35.0,
+    "met": false
+  },
+  "client_procs": 2,
+  "cpu_count": 4,
+  "python": "3.13.18"
+}
