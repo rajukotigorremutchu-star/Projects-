@@ -16,3 +16,4 @@ Daily portfolio projects across data engineering, software engineering, and AI/M
 | 2026-11-08 | [Logwatch: log anomaly triage (DuckDB + IsolationForest + FastAPI)](projects/2026-11-08-logwatch-anomaly-triage/) | Data + software + ML |
 | 2026-11-09 | [tablediff — checksum-bisection table reconciler (DuckDB)](projects/2026-11-09-tablediff-reconciler/) | Data engineering |
 | 2026-11-10 | [Rate Limiter Middleware (FastAPI, 4 algorithms, simulation)](projects/2026-11-10-rate-limiter-middleware/) | Software engineering |
+| 2026-11-30 | [contractcheck — CSV data contract checker (stdlib only)](projects/2026-11-30-data-contract-checker/) | Data engineering |

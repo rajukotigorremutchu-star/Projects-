@@ -1,0 +1,15 @@
+{
+  "name": "orders",
+  "primary_key": ["order_id"],
+  "allow_extra_columns": false,
+  "row_count": {"min": 1},
+  "columns": {
+    "order_id":    {"type": "integer", "nullable": false, "min": 1},
+    "customer_id": {"type": "integer", "nullable": false},
+    "email":       {"type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[a-z]+$"},
+    "status":      {"type": "string", "nullable": false, "allowed": ["new", "paid", "shipped", "cancelled"]},
+    "amount":      {"type": "decimal", "nullable": false, "min": 0, "max": 10000},
+    "is_gift":     {"type": "boolean"},
+    "order_date":  {"type": "date", "nullable": false, "min": "2026-01-01"}
+  }
+}
