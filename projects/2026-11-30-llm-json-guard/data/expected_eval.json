@@ -1,0 +1,133 @@
+{
+  "total": 11,
+  "strict_json": 3,
+  "parsed_after_repair": 9,
+  "schema_valid": 7,
+  "repairs": {
+    "closed_brackets": 1,
+    "code_fence": 1,
+    "comments": 1,
+    "python_literals": 1,
+    "single_quotes": 1,
+    "smart_quotes": 1,
+    "surrounding_text": 1,
+    "trailing_commas": 1,
+    "unquoted_keys": 1
+  },
+  "cases": [
+    {
+      "id": "clean",
+      "strict_json": true,
+      "parsed": true,
+      "valid": true,
+      "repairs": [],
+      "errors": []
+    },
+    {
+      "id": "fenced_with_prose",
+      "strict_json": false,
+      "parsed": true,
+      "valid": true,
+      "repairs": [
+        "code_fence",
+        "surrounding_text"
+      ],
+      "errors": []
+    },
+    {
+      "id": "trailing_commas",
+      "strict_json": false,
+      "parsed": true,
+      "valid": true,
+      "repairs": [
+        "trailing_commas"
+      ],
+      "errors": []
+    },
+    {
+      "id": "python_dict",
+      "strict_json": false,
+      "parsed": true,
+      "valid": true,
+      "repairs": [
+        "python_literals",
+        "single_quotes"
+      ],
+      "errors": []
+    },
+    {
+      "id": "unquoted_keys_comments",
+      "strict_json": false,
+      "parsed": true,
+      "valid": true,
+      "repairs": [
+        "comments",
+        "unquoted_keys"
+      ],
+      "errors": []
+    },
+    {
+      "id": "smart_quotes",
+      "strict_json": false,
+      "parsed": true,
+      "valid": true,
+      "repairs": [
+        "smart_quotes"
+      ],
+      "errors": []
+    },
+    {
+      "id": "truncated",
+      "strict_json": false,
+      "parsed": true,
+      "valid": true,
+      "repairs": [
+        "closed_brackets"
+      ],
+      "errors": []
+    },
+    {
+      "id": "bad_enum",
+      "strict_json": true,
+      "parsed": true,
+      "valid": false,
+      "repairs": [],
+      "errors": [
+        "$.priority: 'urgent' is not one of ['low', 'medium', 'high']"
+      ]
+    },
+    {
+      "id": "missing_and_extra_fields",
+      "strict_json": true,
+      "parsed": true,
+      "valid": false,
+      "repairs": [],
+      "errors": [
+        "$: missing required field 'tags'",
+        "$: missing required field 'needs_human'",
+        "$: unexpected field 'confidence'",
+        "$.ticket_id: '1009' does not match '^T-\\\\d{4}$'"
+      ]
+    },
+    {
+      "id": "refusal",
+      "strict_json": false,
+      "parsed": false,
+      "valid": false,
+      "repairs": [],
+      "errors": [
+        "no JSON object or array found"
+      ]
+    },
+    {
+      "id": "nan_value",
+      "strict_json": false,
+      "parsed": false,
+      "valid": false,
+      "repairs": [],
+      "errors": [
+        "unparseable after repair: non-standard JSON constant NaN"
+      ]
+    }
+  ]
+}

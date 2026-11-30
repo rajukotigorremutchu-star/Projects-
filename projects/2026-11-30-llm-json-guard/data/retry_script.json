@@ -1,0 +1,7 @@
+{
+  "prompt": "Extract the support ticket from this email as JSON: 'Hi, ticket T-2001. I was billed twice this month, please refund. - Sam'",
+  "replies": [
+    "Here you go: {'ticket_id': 'T-2001', 'priority': 'urgent', 'category': 'billing', 'summary': 'Billed twice this month', 'tags': ['refund'], 'needs_human': True}",
+    "```json\n{\"ticket_id\": \"T-2001\", \"priority\": \"high\", \"category\": \"billing\", \"summary\": \"Billed twice this month\", \"tags\": [\"refund\"], \"needs_human\": true}\n```"
+  ]
+}
