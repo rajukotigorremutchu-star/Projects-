@@ -1,0 +1,17 @@
+{
+  "mode": "in-process engine (no HTTP)",
+  "store": "redis",
+  "procs": 4,
+  "ads": 2000,
+  "requests": 80000,
+  "throughput_qps": 3192.8,
+  "latency_ms": {
+    "p50": 1.072,
+    "p90": 2.078,
+    "p99": 4.73,
+    "p999": 10.615
+  },
+  "cpu": "x86_64",
+  "cpu_count": 4,
+  "python": "3.13.18"
+}
