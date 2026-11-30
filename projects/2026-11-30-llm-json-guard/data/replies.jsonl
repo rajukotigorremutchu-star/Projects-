@@ -1,0 +1,11 @@
+{"id": "clean", "output": "{\"ticket_id\": \"T-1001\", \"priority\": \"high\", \"category\": \"billing\", \"summary\": \"Charged twice for the March invoice\", \"tags\": [\"refund\"], \"needs_human\": true}"}
+{"id": "fenced_with_prose", "output": "Sure! Here is the JSON:\n```json\n{\"ticket_id\": \"T-1002\", \"priority\": \"low\", \"category\": \"feature_request\", \"summary\": \"Wants dark mode in the dashboard\", \"tags\": [], \"needs_human\": false}\n```\nLet me know if you need anything else."}
+{"id": "trailing_commas", "output": "{\"ticket_id\": \"T-1003\", \"priority\": \"medium\", \"category\": \"bug\", \"summary\": \"Export button does nothing on Safari\", \"tags\": [\"safari\", \"export\",], \"needs_human\": false,}"}
+{"id": "python_dict", "output": "{'ticket_id': 'T-1004', 'priority': 'high', 'category': 'account', 'summary': \"Locked out after password reset, can't log in\", 'tags': ['login'], 'needs_human': True}"}
+{"id": "unquoted_keys_comments", "output": "{\n  ticket_id: \"T-1005\", // from the subject line\n  priority: \"low\",\n  category: \"bug\",\n  summary: \"Typo on the pricing page\",\n  /* no tags found */ tags: [],\n  needs_human: false\n}"}
+{"id": "smart_quotes", "output": "{“ticket_id”: “T-1006”, “priority”: “medium”, “category”: “billing”, “summary”: “VAT missing on invoice”, “tags”: [“vat”], “needs_human”: false}"}
+{"id": "truncated", "output": "{\"ticket_id\": \"T-1007\", \"priority\": \"high\", \"category\": \"bug\", \"summary\": \"App crashes on upload\", \"tags\": [\"crash\", \"upload\"], \"needs_human\": true"}
+{"id": "bad_enum", "output": "{\"ticket_id\": \"T-1008\", \"priority\": \"urgent\", \"category\": \"billing\", \"summary\": \"Card declined at renewal\", \"tags\": [], \"needs_human\": true}"}
+{"id": "missing_and_extra_fields", "output": "{\"ticket_id\": \"1009\", \"priority\": \"low\", \"category\": \"account\", \"summary\": \"Change email\", \"confidence\": 0.9}"}
+{"id": "refusal", "output": "I'm sorry, but I can't determine the ticket details from this email."}
+{"id": "nan_value", "output": "{\"ticket_id\": \"T-1011\", \"priority\": NaN, \"category\": \"bug\", \"summary\": \"Charts render blank\", \"tags\": [], \"needs_human\": false}"}

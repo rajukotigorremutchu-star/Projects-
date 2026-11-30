@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "description": "Support ticket triage extracted from a customer email.",
+  "required": ["ticket_id", "priority", "category", "summary", "tags", "needs_human"],
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {"type": "string", "pattern": "^T-\\d{4}$"},
+    "priority": {"enum": ["low", "medium", "high"]},
+    "category": {"enum": ["billing", "bug", "account", "feature_request"]},
+    "summary": {"type": "string", "minLength": 5, "maxLength": 120},
+    "tags": {"type": "array", "items": {"type": "string"}, "maxItems": 5},
+    "needs_human": {"type": "boolean"}
+  }
+}
