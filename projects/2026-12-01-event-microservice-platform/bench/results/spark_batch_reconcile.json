@@ -1,0 +1,11 @@
+{
+  "landing_rows": 2630895,
+  "distinct_events": 2630895,
+  "duplicates_dropped": 0,
+  "windows": 1080,
+  "daily_rows": 120,
+  "postgres_events": 2630895,
+  "exported_rows": 2630895,
+  "reconciled": true,
+  "seconds": 35.7
+}

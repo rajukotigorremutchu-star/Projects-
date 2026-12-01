@@ -1,0 +1,80 @@
+# Full stack: PostgreSQL + MongoDB, REST and gRPC ingest, outbox relay, Spark streaming.
+#   docker compose up -d --build
+#   docker compose run --rm spark-batch          # nightly-style recompute + reconciliation
+x-app-env: &app-env
+  PG_DSN: postgresql://ep:ep@postgres:5432/eventplane
+  MONGO_URI: mongodb://mongo:27017
+  MONGO_DB: eventplane
+  LANDING_DIR: /data/landing
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: ep, POSTGRES_PASSWORD: ep, POSTGRES_DB: eventplane}
+    command: ["postgres", "-c", "max_connections=300", "-c", "synchronous_commit=on", "-c", "fsync=on"]
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ep"]
+      interval: 2s
+      retries: 30
+
+  mongo:
+    image: mongo:7.0
+    ports: ["27017:27017"]
+    volumes: [mongodata:/data/db]
+
+  init:
+    image: eventplane:dev
+    build: .
+    environment: *app-env
+    command: ["sh", "-c", "python -m eventplane init-db && for t in acme globex initech; do python -m eventplane create-tenant $$t; done"]
+    depends_on: {postgres: {condition: service_healthy}}
+
+  rest:
+    image: eventplane:dev
+    build: .
+    environment: *app-env
+    command: ["python", "-m", "eventplane", "serve-rest", "--workers", "3", "--port", "8080"]
+    ports: ["8080:8080"]
+    ulimits: {nofile: {soft: 16384, hard: 16384}}
+    depends_on: {init: {condition: service_completed_successfully}, mongo: {condition: service_started}}
+
+  grpc:
+    image: eventplane:dev
+    build: .
+    environment: *app-env
+    command: ["python", "-m", "eventplane", "serve-grpc", "--port", "50051"]
+    ports: ["50051:50051"]
+    deploy: {replicas: 1}
+    depends_on: {init: {condition: service_completed_successfully}, mongo: {condition: service_started}}
+
+  exporter:
+    image: eventplane:dev
+    build: .
+    environment: *app-env
+    command: ["python", "-m", "eventplane", "export", "--poll", "1"]
+    volumes: [landing:/data]
+    depends_on: {init: {condition: service_completed_successfully}}
+
+  spark-stream:
+    image: eventplane-spark:dev
+    build: {context: ., dockerfile: Dockerfile.spark}
+    environment: *app-env
+    volumes: [landing:/data]
+    depends_on: [exporter, mongo]
+
+  spark-batch:
+    image: eventplane-spark:dev
+    build: {context: ., dockerfile: Dockerfile.spark}
+    environment: *app-env
+    command: ["python3", "-m", "eventplane.spark_jobs.batch_aggregate", "--landing", "/data/landing",
+              "--warehouse", "/data/warehouse", "--report", "/data/batch_report.json"]
+    volumes: [landing:/data]
+    profiles: [batch]
+    depends_on: [postgres, mongo]
+
+volumes:
+  pgdata:
+  mongodata:
+  landing:

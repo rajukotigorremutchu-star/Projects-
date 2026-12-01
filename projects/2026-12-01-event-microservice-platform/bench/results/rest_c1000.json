@@ -1,0 +1,29 @@
+{
+  "label": "rest_c1000",
+  "run_id": "rb0640a45a7",
+  "protocol": "rest",
+  "target": "http://localhost:8080",
+  "concurrency": 1000,
+  "client_procs": 2,
+  "duration_s": 60.0,
+  "max_inflight_observed": 1000,
+  "acked_events": 517407,
+  "unacked_events": 0,
+  "attempts": 517407,
+  "retries": 0,
+  "outcomes": {
+    "ok": 517407
+  },
+  "throughput_eps": 8641.7,
+  "latency_ms": {
+    "p50": 108.4,
+    "p90": 167.8,
+    "p99": 235.7,
+    "p999": 293.1,
+    "max": 436.3
+  },
+  "chaos": null,
+  "lost": 0,
+  "stored_for_run": 517407,
+  "zero_data_loss": true
+}

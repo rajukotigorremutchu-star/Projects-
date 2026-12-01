@@ -1,0 +1,38 @@
+{
+  "label": "chaos_api_sigkill",
+  "run_id": "r6d1f2b1ca8",
+  "protocol": "rest",
+  "target": "http://localhost:8080",
+  "concurrency": 10000,
+  "client_procs": 2,
+  "duration_s": 60.0,
+  "max_inflight_observed": 10000,
+  "acked_events": 447168,
+  "unacked_events": 0,
+  "attempts": 467220,
+  "retries": 20052,
+  "outcomes": {
+    "ok": 447168,
+    "ServerDisconnectedError": 6638,
+    "ClientOSError": 185,
+    "ClientConnectorError": 13228,
+    "ClientPayloadError": 1
+  },
+  "throughput_eps": 7414.8,
+  "latency_ms": {
+    "p50": 1210.2,
+    "p90": 1962.8,
+    "p99": 4950.1,
+    "p999": 5737.8,
+    "max": 6324.9
+  },
+  "chaos": {
+    "cmd": "bash bench/chaos_kill_api.sh",
+    "at_s": 20.0,
+    "rc": 0,
+    "output": "[chaos] SIGKILL api master(s): 14343  workers: 14346 14347 14348 14349 \n[chaos] restarted api pid 14410"
+  },
+  "lost": 0,
+  "stored_for_run": 447168,
+  "zero_data_loss": true
+}

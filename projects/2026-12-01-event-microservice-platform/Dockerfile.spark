@@ -1,0 +1,17 @@
+# syntax=docker/dockerfile:1
+# Spark jobs image: the official Spark 4 image (Java 17, Python 3.10, pyspark) plus our package.
+FROM apache/spark:4.0.1-python3
+USER root
+WORKDIR /app
+COPY requirements.txt ./
+# Optional build secret for networks behind a TLS-intercepting proxy:
+#   docker build --secret id=pip_ca,src=/path/to/ca.crt -f Dockerfile.spark .
+RUN --mount=type=secret,id=pip_ca,required=false \
+    if [ -f /run/secrets/pip_ca ]; then export PIP_CERT=/run/secrets/pip_ca; fi; \
+    pip install --no-cache-dir -r requirements.txt
+COPY eventplane ./eventplane
+ENV PYTHONUNBUFFERED=1 PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.9-src.zip:/app
+RUN mkdir -p /data && chown -R spark /data /app
+USER spark
+ENTRYPOINT []
+CMD ["python3", "-m", "eventplane.spark_jobs.stream_aggregate", "--landing", "/data/landing", "--checkpoint", "/data/checkpoints/stream"]

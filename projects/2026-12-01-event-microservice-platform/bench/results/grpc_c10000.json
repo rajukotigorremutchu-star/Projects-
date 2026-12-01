@@ -1,0 +1,29 @@
+{
+  "label": "grpc_c10000",
+  "run_id": "r5f96682502",
+  "protocol": "grpc",
+  "target": "localhost:50051",
+  "concurrency": 10000,
+  "client_procs": 2,
+  "duration_s": 60.0,
+  "max_inflight_observed": 10000,
+  "acked_events": 392128,
+  "unacked_events": 0,
+  "attempts": 392128,
+  "retries": 0,
+  "outcomes": {
+    "ok": 392128
+  },
+  "throughput_eps": 6518.1,
+  "latency_ms": {
+    "p50": 1494.5,
+    "p90": 1987.4,
+    "p99": 2375.9,
+    "p999": 2592.8,
+    "max": 2852.0
+  },
+  "chaos": null,
+  "lost": 0,
+  "stored_for_run": 392128,
+  "zero_data_loss": true
+}

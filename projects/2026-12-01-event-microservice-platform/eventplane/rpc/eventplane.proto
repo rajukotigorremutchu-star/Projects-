@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package eventplane.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// An event as published by a producer. event_id is the idempotency key:
+// publishing the same id twice stores it once.
+message Event {
+  string event_id = 1;
+  string tenant_id = 2;
+  string event_type = 3;
+  google.protobuf.Timestamp occurred_at = 4;
+  // JSON object, kept as text so numbers and nesting survive unchanged.
+  string payload_json = 5;
+}
+
+message PublishRequest {
+  Event event = 1;
+}
+
+message PublishResult {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    CREATED = 1;    // durably stored by this call
+    DUPLICATE = 2;  // already stored earlier (safe retry)
+    REJECTED = 3;   // failed validation; not stored
+  }
+  string event_id = 1;
+  Status status = 2;
+  string error_field = 3;
+  string error = 4;
+}
+
+message PublishBatchRequest {
+  repeated Event events = 1;
+}
+
+message PublishBatchResponse {
+  repeated PublishResult results = 1;
+}
+
+service IngestService {
+  // Returns only after the event is committed to PostgreSQL.
+  rpc Publish(PublishRequest) returns (PublishResult);
+  rpc PublishBatch(PublishBatchRequest) returns (PublishBatchResponse);
+}
+
+message GetEventRequest {
+  string event_id = 1;
+}
+
+message StoredEvent {
+  Event event = 1;
+  int64 seq = 2;
+  google.protobuf.Timestamp received_at = 3;
+}
+
+message WindowCountsRequest {
+  string tenant_id = 1;
+  string event_type = 2;  // optional filter
+  google.protobuf.Timestamp start = 3;
+  google.protobuf.Timestamp end = 4;
+}
+
+message WindowCount {
+  string tenant_id = 1;
+  string event_type = 2;
+  google.protobuf.Timestamp window_start = 3;
+  google.protobuf.Timestamp window_end = 4;
+  int64 count = 5;
+  string source = 6;  // "stream" or "batch"
+}
+
+message WindowCountsResponse {
+  repeated WindowCount windows = 1;
+}
+
+service QueryService {
+  rpc GetEvent(GetEventRequest) returns (StoredEvent);
+  rpc GetWindowCounts(WindowCountsRequest) returns (WindowCountsResponse);
+}
