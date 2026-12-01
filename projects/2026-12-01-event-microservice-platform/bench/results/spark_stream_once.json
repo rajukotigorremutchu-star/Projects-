@@ -1,0 +1,10 @@
+{
+  "command": "python -m eventplane.spark_jobs.stream_aggregate --landing var/landing --checkpoint var/checkpoints/stream --once",
+  "landing_files": 133,
+  "micro_batches": 3,
+  "wall_seconds": 22,
+  "mongo_window_docs": 1080,
+  "mongo_sum_of_counts": 2630895,
+  "postgres_events": 2630895,
+  "matches_postgres": true
+}

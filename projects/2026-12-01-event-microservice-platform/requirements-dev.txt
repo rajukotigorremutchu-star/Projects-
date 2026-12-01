@@ -1,0 +1,8 @@
+-r requirements.txt
+-r requirements-spark.txt
+pytest>=8,<10
+pytest-asyncio>=0.24,<2
+httpx>=0.27,<1
+testcontainers[postgres,mongodb]>=4.8,<5
+grpcio-tools>=1.66,<2
+aiohttp>=3.9,<4
