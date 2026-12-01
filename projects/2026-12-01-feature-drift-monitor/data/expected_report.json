@@ -1,0 +1,124 @@
+{
+  "rows": {
+    "baseline": 400,
+    "current": 400
+  },
+  "summary": {
+    "drift": 2,
+    "missing_column": 0,
+    "warn": 1,
+    "ok": 4
+  },
+  "unexpected_columns": [],
+  "columns": [
+    {
+      "column": "channel",
+      "kind": "categorical",
+      "status": "drift",
+      "reasons": [
+        "PSI 1.918 >= drift threshold 0.25",
+        "23.8% of current rows have unseen categories ['partner_api']"
+      ],
+      "metrics": {
+        "missing_rate_baseline": 0.0,
+        "missing_rate_current": 0.0,
+        "psi": 1.9177,
+        "new_categories": [
+          "partner_api"
+        ],
+        "new_category_share": 0.2375
+      }
+    },
+    {
+      "column": "income",
+      "kind": "numeric",
+      "status": "drift",
+      "reasons": [
+        "PSI 0.418 >= drift threshold 0.25",
+        "KS test rejects same distribution (D=0.300, p=2.4e-16)"
+      ],
+      "metrics": {
+        "missing_rate_baseline": 0.0,
+        "missing_rate_current": 0.0,
+        "psi": 0.4185,
+        "ks_d": 0.3,
+        "ks_pvalue": 2.413e-16,
+        "mean_baseline": 52737.8869,
+        "mean_current": 66462.9269
+      }
+    },
+    {
+      "column": "employment_type",
+      "kind": "categorical",
+      "status": "warn",
+      "reasons": [
+        "missing rate changed 1.5% -> 14.0%"
+      ],
+      "metrics": {
+        "missing_rate_baseline": 0.015,
+        "missing_rate_current": 0.14,
+        "psi": 0.0003,
+        "new_categories": [],
+        "new_category_share": 0.0
+      }
+    },
+    {
+      "column": "age",
+      "kind": "numeric",
+      "status": "ok",
+      "reasons": [],
+      "metrics": {
+        "missing_rate_baseline": 0.0,
+        "missing_rate_current": 0.0,
+        "psi": 0.0604,
+        "ks_d": 0.09,
+        "ks_pvalue": 0.07385,
+        "mean_baseline": 41.7125,
+        "mean_current": 40.3475
+      }
+    },
+    {
+      "column": "credit_score",
+      "kind": "numeric",
+      "status": "ok",
+      "reasons": [],
+      "metrics": {
+        "missing_rate_baseline": 0.0,
+        "missing_rate_current": 0.0,
+        "psi": 0.0331,
+        "ks_d": 0.04,
+        "ks_pvalue": 0.9004,
+        "mean_baseline": 678.6025,
+        "mean_current": 681.765
+      }
+    },
+    {
+      "column": "loan_amount",
+      "kind": "numeric",
+      "status": "ok",
+      "reasons": [],
+      "metrics": {
+        "missing_rate_baseline": 0.0,
+        "missing_rate_current": 0.0,
+        "psi": 0.0224,
+        "ks_d": 0.0475,
+        "ks_pvalue": 0.7478,
+        "mean_baseline": 21220.25,
+        "mean_current": 21503.0
+      }
+    },
+    {
+      "column": "region",
+      "kind": "categorical",
+      "status": "ok",
+      "reasons": [],
+      "metrics": {
+        "missing_rate_baseline": 0.0,
+        "missing_rate_current": 0.0,
+        "psi": 0.0024,
+        "new_categories": [],
+        "new_category_share": 0.0
+      }
+    }
+  ]
+}
