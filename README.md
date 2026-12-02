@@ -21,3 +21,4 @@ Daily portfolio projects across data engineering, software engineering, and AI/M
 | 2026-11-30 | [bidengine — privacy-preserving real-time ad bidding with contextual relevance (Kafka, Flink, Redis, embeddings, Testcontainers)](projects/2026-11-30-private-ad-bidding-engine/) | Data + software + AI |
 | 2026-12-01 | [eventplane — distributed event and microservice platform (REST + gRPC, group commit, PostgreSQL + MongoDB, Spark batch and streaming, AI-assisted test generation)](projects/2026-12-01-event-microservice-platform/) | Data + software + AI |
 | 2026-12-01 | [driftwatch — feature drift monitor for model inputs (PSI, KS, missingness; stdlib only)](projects/2026-12-01-feature-drift-monitor/) | Machine learning |
+| 2026-12-02 | [cronspec — cron expression parser, next-run planner and crontab linter (stdlib only)](projects/2026-12-02-cron-schedule-planner/) | Software engineering |
