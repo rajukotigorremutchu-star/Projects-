@@ -1,0 +1,63 @@
+{
+  "jobs": 13,
+  "findings": [
+    {
+      "severity": "error",
+      "line_no": 24,
+      "code": "never-runs",
+      "message": "'0 3 30 2 *' can never match a real date"
+    },
+    {
+      "severity": "error",
+      "line_no": 25,
+      "code": "parse-error",
+      "message": "hour: 25 outside 0-23"
+    },
+    {
+      "severity": "warning",
+      "line_no": null,
+      "code": "start-collision",
+      "message": "51 minute(s) in the next 24h start more than 3 jobs; worst is 9 at 2026-12-03 00:00"
+    },
+    {
+      "severity": "warning",
+      "line_no": 15,
+      "code": "duplicate",
+      "message": "same schedule and command as line 12"
+    },
+    {
+      "severity": "warning",
+      "line_no": 19,
+      "code": "every-minute",
+      "message": "runs every minute; confirm the job finishes in under 60s"
+    },
+    {
+      "severity": "info",
+      "line_no": 23,
+      "code": "dom-or-dow",
+      "message": "day-of-month and day-of-week are both set, so cron runs when EITHER matches, not both"
+    }
+  ],
+  "peak_minutes": [
+    {
+      "minute": "2026-12-03T00:00:00",
+      "jobs": 9
+    },
+    {
+      "minute": "2026-12-02T08:00:00",
+      "jobs": 6
+    },
+    {
+      "minute": "2026-12-02T09:00:00",
+      "jobs": 6
+    },
+    {
+      "minute": "2026-12-02T10:00:00",
+      "jobs": 6
+    },
+    {
+      "minute": "2026-12-02T11:00:00",
+      "jobs": 6
+    }
+  ]
+}
