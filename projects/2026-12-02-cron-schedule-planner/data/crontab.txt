@@ -1,0 +1,25 @@
+# Sample crontab for a small analytics stack (fictional jobs).
+MAILTO=ops@example.com
+SHELL=/bin/bash
+
+# Ingestion
+*/15 * * * *        /opt/etl/pull_orders.sh
+*/15 * * * *        /opt/etl/pull_payments.sh
+0 * * * *           /opt/etl/pull_inventory.sh
+@hourly             /opt/etl/refresh_currency_rates.sh
+
+# Nightly batch: everything at midnight
+@daily              /opt/etl/build_daily_marts.sh
+0 0 * * *           /opt/etl/vacuum_warehouse.sh
+0 0 * * *           /opt/etl/export_finance.sh
+0 0 * * *           /opt/etl/build_daily_marts.sh
+
+# Business-hours checks
+*/5 9-17 * * MON-FRI /opt/monitor/check_dashboards.sh
+* * * * *           /opt/monitor/heartbeat.sh
+
+# Reporting
+30 6 1 * *          /opt/reports/monthly_close.sh
+0 8 1-7 * MON       /opt/reports/first_monday_review.sh
+0 3 30 2 *          /opt/reports/leap_cleanup.sh
+0 25 * * *          /opt/reports/broken_hour.sh
