@@ -23,3 +23,4 @@ Daily portfolio projects across data engineering, software engineering, and AI/M
 | 2026-12-01 | [driftwatch — feature drift monitor for model inputs (PSI, KS, missingness; stdlib only)](projects/2026-12-01-feature-drift-monitor/) | Machine learning |
 | 2026-12-02 | [cronspec — cron expression parser, next-run planner and crontab linter (stdlib only)](projects/2026-12-02-cron-schedule-planner/) | Software engineering |
 | 2026-12-02 | [Payments Agent — Claude tool calling over a mock payments API (FastAPI, MCP server, Postgres, Redis, guardrails, human approval, 50-question eval)](projects/2026-12-02-payments-agent/) | AI applications |
+| 2026-12-03 | [dedupkit — record deduplication with blocking, fuzzy matching and union-find clustering (stdlib only)](projects/2026-12-03-record-dedup-linker/) | Data engineering |
