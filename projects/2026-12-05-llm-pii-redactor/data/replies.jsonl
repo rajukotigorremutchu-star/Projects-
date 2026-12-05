@@ -1,0 +1,4 @@
+{"id": "r1", "role": "assistant", "text": "I've sent a reset link to [EMAIL_1] and a code by SMS to [PHONE_1]."}
+{"id": "r2", "role": "assistant", "text": "The duplicate charge on [CREDIT_CARD_1] is refunded; the receipt goes to [EMAIL_1]."}
+{"id": "r3", "role": "assistant", "text": "Payouts will go to [IBAN_1]. Please don't share [SSN_1] in chat again."}
+{"id": "r4", "role": "assistant", "text": "I checked [IPV4_1] and also [EMAIL_7], which was not in your messages."}

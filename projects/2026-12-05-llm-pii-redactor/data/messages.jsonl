@@ -1,0 +1,7 @@
+{"id": "m1", "role": "user", "text": "Hi, I'm locked out. My login is priya.n@example.com and the account phone is +1 415-555-0132."}
+{"id": "m2", "role": "user", "text": "Refund the duplicate charge on card 4111 1111 1111 1111 for order 884512, placed on 2026-11-28."}
+{"id": "m3", "role": "user", "text": "Also send the receipt to PRIYA.N@example.com, not billing@example.org."}
+{"id": "m4", "role": "user", "text": "Payout should go to IBAN GB82 WEST 1234 5698 7654 32. My SSN is 123-45-6789 if you need it."}
+{"id": "m5", "role": "user", "text": "The error came from server 203.0.113.42 at 14:05; tracking ref 1Z 999 AA1 01 2345 6784 is unrelated."}
+{"id": "m6", "role": "user", "text": "The number 4111 1111 1111 1112 on the old card was a typo, and 999-12-3456 is not mine either."}
+{"id": "m7", "role": "user", "text": "Thanks! No other details to share."}
