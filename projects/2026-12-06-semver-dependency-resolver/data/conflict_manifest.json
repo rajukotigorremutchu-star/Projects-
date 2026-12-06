@@ -1,0 +1,7 @@
+{
+  "name": "needs-new-http",
+  "dependencies": {
+    "authlib": "^1.2",
+    "httpcore": "^3"
+  }
+}

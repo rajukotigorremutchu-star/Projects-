@@ -1,0 +1,8 @@
+{
+  "name": "billing-portal",
+  "dependencies": {
+    "webframe": ">=2.3",
+    "authlib": "^1.0",
+    "clitool": "*"
+  }
+}
