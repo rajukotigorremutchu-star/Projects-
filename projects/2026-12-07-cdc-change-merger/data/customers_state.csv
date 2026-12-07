@@ -1,0 +1,7 @@
+customer_id,name,email,tier,city,_lsn,_deleted
+1,Ana Lima,ana.lima@example.com,gold,Lisbon,1003,0
+2,Ben Okafor,ben.okafor@example.com,silver,Lagos,1010,0
+3,Chen Wei,chen.wei@example.com,bronze,Shanghai,1012,0
+4,Dana Novak,dana.novak@example.com,silver,Prague,1015,0
+5,Eli Haddad,eli.haddad@example.com,bronze,Beirut,1018,0
+6,Farah Khan,farah.khan@example.com,gold,Karachi,1020,1

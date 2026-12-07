@@ -1,0 +1,15 @@
+{"lsn": 1021, "op": "c", "ts_ms": 1765090000000, "key": {"customer_id": 7}, "before": null, "after": {"customer_id": 7, "name": "Gio Rossi", "email": "gio.rossi@example.com", "tier": "bronze", "city": "Turin"}}
+{"lsn": 1022, "op": "u", "ts_ms": 1765090001000, "key": {"customer_id": 2}, "before": {"customer_id": 2, "tier": "silver"}, "after": {"customer_id": 2, "name": "Ben Okafor", "email": "ben.okafor@example.com", "tier": "gold", "city": "Lagos"}}
+{"lsn": 1024, "op": "d", "ts_ms": 1765090003000, "key": {"customer_id": 5}, "before": {"customer_id": 5, "tier": "bronze"}, "after": null}
+{"lsn": 1023, "op": "u", "ts_ms": 1765090002000, "key": {"customer_id": 5}, "before": {"customer_id": 5, "tier": "bronze"}, "after": {"customer_id": 5, "name": "Eli Haddad", "email": "eli.h@example.com", "tier": "bronze", "city": "Beirut"}}
+{"lsn": 1012, "op": "u", "ts_ms": 1765080000000, "key": {"customer_id": 3}, "before": null, "after": {"customer_id": 3, "name": "Chen Wei", "email": "chen.wei@example.com", "tier": "bronze", "city": "Shanghai"}}
+{"lsn": 1025, "op": "u", "ts_ms": 1765090004000, "key": {"customer_id": 3}, "before": {"customer_id": 3, "tier": "bronze"}, "after": {"customer_id": 3, "name": "Chen Wei", "email": "wei.chen@example.com", "tier": "bronze", "city": "Shenzhen"}}
+{"lsn": 1025, "op": "u", "ts_ms": 1765090004000, "key": {"customer_id": 3}, "before": {"customer_id": 3, "tier": "bronze"}, "after": {"customer_id": 3, "name": "Chen Wei", "email": "wei.chen@example.com", "tier": "bronze", "city": "Shenzhen"}}
+{"lsn": 1026, "op": "u", "ts_ms": 1765090005000, "key": {"customer_id": 4}, "before": {"customer_id": 4, "tier": "gold"}, "after": {"customer_id": 4, "name": "Dana Novak", "email": "dana.novak@example.com", "tier": "platinum", "city": "Prague"}}
+{"lsn": 1027, "op": "u", "ts_ms": 1765090006000, "key": {"customer_id": 8}, "before": {"customer_id": 8, "tier": "silver"}, "after": {"customer_id": 8, "name": "Hana Sato", "email": "hana.sato@example.com", "tier": "silver", "city": "Osaka"}}
+{"lsn": 1019, "op": "u", "ts_ms": 1765085000000, "key": {"customer_id": 6}, "before": null, "after": {"customer_id": 6, "name": "Farah Khan", "email": "farah.khan@example.com", "tier": "gold", "city": "Lahore"}}
+{"lsn": 1028, "op": "c", "ts_ms": 1765090007000, "key": {"customer_id": 9}, "before": null, "after": {"customer_id": 9, "name": "Ivan Petrov", "email": "ivan.petrov@example.com", "tier": "bronze", "city": "Sofia"}}
+{"lsn": 1028, "op": "c", "ts_ms": 1765090007000, "key": {"customer_id": 9}, "before": null, "after": {"customer_id": 9, "name": "Ivan Petrov", "email": "ivan.p@example.com", "tier": "bronze", "city": "Sofia"}}
+{"lsn": 1029, "op": "x", "ts_ms": 1765090008000, "key": {"customer_id": 1}, "after": {"customer_id": 1}}
+{"lsn": 1030, "op": "u", "ts_ms": 1765090009000, "key": {"customer_id": 1}, "before": {"customer_id": 1, "tier": "gold"}, "after": {"customer_id": 1, "name": "Ana Lima", "email": "ana.lima@example.com", "tier": "gold", "city": "Porto"
+{"lsn": 1031, "op": "d", "ts_ms": 1765090010000, "key": {"customer_id": 10}, "before": null, "after": null}
