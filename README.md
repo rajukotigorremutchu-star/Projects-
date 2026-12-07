@@ -27,3 +27,4 @@ Daily portfolio projects across data engineering, software engineering, and AI/M
 | 2026-12-04 | [calibkit — probability calibration diagnostics with Platt, isotonic and histogram-binning calibrators (stdlib only)](projects/2026-12-04-probability-calibration/) | Machine learning |
 | 2026-12-05 | [redactkit — reversible PII redaction for LLM prompts with checksum-validated detectors and placeholder restore (stdlib only)](projects/2026-12-05-llm-pii-redactor/) | AI applications |
 | 2026-12-06 | [depsolve — SemVer range parser and backtracking dependency resolver with lockfile preference and conflict explanations (stdlib only)](projects/2026-12-06-semver-dependency-resolver/) | Software engineering |
+| 2026-12-07 | [cdcmerge — apply CDC change logs to table snapshots with LSN ordering, tombstones and anomaly reporting (stdlib only)](projects/2026-12-07-cdc-change-merger/) | Data engineering |
