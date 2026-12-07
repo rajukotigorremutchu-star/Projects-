@@ -35,6 +35,7 @@ class ChangeEvent:
     after: dict | None = None
     ts_ms: int | None = None
     line: int = 0
+    key_values: dict = field(default_factory=dict, compare=False)
 
     @property
     def is_delete(self) -> bool:
@@ -61,6 +62,11 @@ def make_key(values: dict, key_columns: list[str]) -> Key:
     if missing:
         raise ValueError(f"missing key column(s): {', '.join(missing)}")
     return tuple(str(values[c]) for c in key_columns)
+
+
+def sort_key(key: Key) -> tuple:
+    """Natural ordering for output: numeric parts compare as numbers (2 < 10)."""
+    return tuple((0, int(p), "") if p.lstrip("-").isdigit() else (1, 0, p) for p in key)
 
 
 def parse_event(obj: dict, key_columns: list[str], line: int = 0) -> ChangeEvent:
@@ -95,7 +101,9 @@ def parse_event(obj: dict, key_columns: list[str], line: int = 0) -> ChangeEvent
     ts = obj.get("ts_ms")
     if ts is not None and (isinstance(ts, bool) or not isinstance(ts, int)):
         raise ValueError("ts_ms must be an integer when present")
-    return ChangeEvent(lsn=lsn, op=op, key=key, before=before, after=after, ts_ms=ts, line=line)
+    key_values = {c: key_src[c] for c in key_columns}
+    return ChangeEvent(lsn=lsn, op=op, key=key, before=before, after=after, ts_ms=ts,
+                       line=line, key_values=key_values)
 
 
 def parse_lines(lines: Iterable[str], key_columns: list[str]) -> ParseResult:

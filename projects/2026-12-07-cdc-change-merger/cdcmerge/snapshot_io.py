@@ -14,10 +14,14 @@ from __future__ import annotations
 import csv
 import os
 
-from cdcmerge.events import make_key
+from cdcmerge.events import make_key, sort_key
 from cdcmerge.merge import Row, Snapshot
 
 META = ("_lsn", "_deleted")
+
+
+def _by_key(item) -> tuple:
+    return sort_key(item[0])
 
 
 def read_snapshot(path, key_columns: list[str]) -> tuple[Snapshot, list[str]]:
@@ -48,7 +52,7 @@ def collect_columns(snapshot: Snapshot, seed: list[str]) -> list[str]:
     """Seed columns first, then any new columns in first-seen order."""
     cols = list(seed)
     known = set(cols)
-    for _, row in sorted(snapshot.rows.items()):
+    for _, row in sorted(snapshot.rows.items(), key=_by_key):
         for c in row.values:
             if c not in known:
                 cols.append(c)
@@ -64,7 +68,7 @@ def write_state(path, snapshot: Snapshot, columns: list[str]) -> None:
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow([*columns, *META])
-        for _, row in sorted(snapshot.rows.items()):
+        for _, row in sorted(snapshot.rows.items(), key=_by_key):
             w.writerow([*(_cell(row.values.get(c)) for c in columns), row.lsn,
                         1 if row.deleted else 0])
 
@@ -73,5 +77,5 @@ def write_table(path, snapshot: Snapshot, columns: list[str]) -> None:
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(columns)
-        for _, row in sorted(snapshot.live().items()):
+        for _, row in sorted(snapshot.live().items(), key=_by_key):
             w.writerow([_cell(row.values.get(c)) for c in columns])

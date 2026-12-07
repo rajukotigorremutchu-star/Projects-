@@ -22,7 +22,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Iterable
 
-from cdcmerge.events import ChangeEvent, Key
+from cdcmerge.events import ChangeEvent, Key, sort_key
 
 MODES = ("lenient", "strict")
 
@@ -109,6 +109,7 @@ def merge(
                 stats["duplicate"] += 1
             else:
                 stats["conflict"] += 1
+                stats["anomaly"] += 1
                 anomalies.append(Anomaly("conflicting_duplicate", ev.key, ev.lsn, ev.line,
                                          f"differs from line {prior.line}", applied=False))
             continue
@@ -141,8 +142,11 @@ def merge(
                 continue
 
         if ev.is_delete:
-            rows[ev.key] = Row(values=dict(current.values) if current else {}, lsn=ev.lsn,
-                               deleted=True)
+            # Keep the last known image (or the event's key/before image for keys we
+            # never saw) so the tombstone still carries its key columns on disk.
+            base = dict(current.values) if current else dict(ev.before or {})
+            base.update(ev.key_values)
+            rows[ev.key] = Row(values=base, lsn=ev.lsn, deleted=True)
             stats["delete"] += 1
         else:
             values = dict(ev.after)
@@ -168,7 +172,7 @@ def _net_changes(before: dict[Key, Row], after: dict[Key, Row]) -> dict[Key, str
             out[key] = "insert"
         elif _norm(old.values) != _norm(new.values):
             out[key] = "update"
-    return dict(sorted(out.items()))
+    return dict(sorted(out.items(), key=lambda kv: sort_key(kv[0])))
 
 
 def compact_tombstones(snapshot: Snapshot, retain_lsns: int) -> tuple[Snapshot, int]:
