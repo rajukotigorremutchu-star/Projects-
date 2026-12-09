@@ -1,0 +1,18 @@
+{
+  "system": "You are a support assistant for an internal deployment tool. Answer only from the provided context and cite document ids in square brackets. If the context does not contain the answer, say so.",
+  "messages": [
+    {"role": "user", "content": "Hi, I deployed the billing service this morning and the worker pods keep restarting."},
+    {"role": "assistant", "content": "Sorry to hear that. Can you share the last lines of the worker log and tell me which release tag you deployed?"},
+    {"role": "user", "content": "Tag is billing-2026.12.09-1. The log ends with: queue connection refused, retrying in 5s, then the pod is killed after the liveness probe fails."},
+    {"role": "assistant", "content": "Thanks. That pattern usually means the worker starts before the queue credentials are mounted. Did the deploy also rotate secrets?"},
+    {"role": "user", "content": "Yes, the secret rotation job ran at the same time. How do I get the workers healthy again without a full rollback?"}
+  ],
+  "documents": [
+    {"id": "kb-104", "score": 0.91, "text": "Worker restarts after secret rotation. When the queue credentials are rotated while workers are starting, the init step reads the old secret and the connection is refused. Fix: wait for the rotation job to report completed, then run deployctl restart --service <name> --component worker. Do not delete the pods by hand, because the deployment controller will recreate them with the same stale secret mount until the restart command refreshes it. Verify with deployctl status that all workers report ready within five minutes."},
+    {"id": "kb-104-copy", "score": 0.88, "text": "Worker restarts after secret rotation. When the queue credentials are rotated while workers are starting, the init step reads the old secret and the connection is refused. Fix: wait for the rotation job to report completed, then run deployctl restart --service <name> --component worker. Do not delete the pods by hand, because the deployment controller will recreate them with the same stale secret mount until the restart command refreshes it."},
+    {"id": "kb-087", "score": 0.74, "text": "Liveness probe tuning. The default liveness probe allows three failures at ten second intervals. Services with slow start-up can raise initialDelaySeconds in the service manifest. Raising the delay hides real crashes for longer, so prefer fixing the start-up dependency first. Changes to probe settings require a new release; they cannot be applied to a running release. Probe failures are logged under the event type ProbeFailed and appear in deployctl events."},
+    {"id": "kb-033", "score": 0.62, "text": "Rolling back a release. deployctl rollback --service <name> --to <tag> restores the previous release, including its secret references. Rollbacks take roughly the same time as a deploy. Database migrations are not reverted automatically; check the migration log before rolling back a release that changed the schema. After a rollback, open an incident note so the failed release is not promoted again by the nightly promotion job."},
+    {"id": "kb-210", "score": 0.41, "text": "Queue quotas. Each service has a per-minute publish quota on the shared queue cluster. Exceeding it returns a throttled error rather than a refused connection. Quotas can be raised through a capacity request."},
+    {"id": "kb-019", "score": 0.22, "text": "Onboarding checklist for new services: register the service name, request a queue namespace, create the secret bundle, and add the team to the on-call rota."}
+  ]
+}
