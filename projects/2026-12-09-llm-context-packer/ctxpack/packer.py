@@ -108,6 +108,7 @@ def pack(
     overhead: int = 4,
     min_truncated_tokens: int = 24,
     dedup_threshold: float | None = None,
+    contiguous_history: bool = True,
 ) -> PackResult:
     """Select items that fit ``budget - reserve_output`` tokens.
 
@@ -116,6 +117,9 @@ def pack(
     that leaves at least ``min_truncated_tokens`` of text. With ``dedup_threshold``
     set, a document whose word-shingle Jaccard similarity to an already kept,
     higher-ranked document reaches the threshold is dropped as a near-duplicate.
+    With ``contiguous_history`` (the default), chat messages older than a dropped
+    message are dropped too, so the model never sees a conversation with a gap in
+    the middle; their tokens are returned to the spare budget.
     """
     limit = budget - reserve_output
     if limit <= 0:
@@ -172,6 +176,9 @@ def pack(
         if item.kind == "document" and decisions[-1].kept:
             kept_docs.append((item.id, sh))
 
+    if contiguous_history:
+        remaining += _enforce_contiguous_history(decisions)
+
     return PackResult(budget, reserve_output, limit, limit - remaining, decisions)
 
 
@@ -184,3 +191,20 @@ def _near_duplicate(
         if score >= threshold and (best is None or score > best[1]):
             best = (other_id, score)
     return best
+
+
+def _enforce_contiguous_history(decisions: list[Decision]) -> int:
+    """Drop kept messages older than the newest dropped message; return tokens freed."""
+    dropped_positions = [
+        d.item.position for d in decisions if d.item.kind == "message" and not d.kept
+    ]
+    if not dropped_positions:
+        return 0
+    cut = max(dropped_positions)
+    freed = 0
+    for d in decisions:
+        if d.item.kind == "message" and d.kept and not d.item.pinned and d.item.position < cut:
+            freed += d.tokens
+            d.status, d.tokens, d.text = "dropped", 0, ""
+            d.reason = f"older than dropped message at position {cut}"
+    return freed
