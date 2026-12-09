@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .shaping import jaccard, shingles, truncate_to_tokens
 from .tokens import TokenCounter, estimate_tokens
 
 KINDS = ("system", "document", "message")
@@ -105,10 +106,16 @@ def pack(
     reserve_output: int = 0,
     counter: TokenCounter = estimate_tokens,
     overhead: int = 4,
+    min_truncated_tokens: int = 24,
+    dedup_threshold: float | None = None,
 ) -> PackResult:
     """Select items that fit ``budget - reserve_output`` tokens.
 
     ``overhead`` is charged per kept item for role markers and separators.
+    A ``truncatable`` item that does not fit whole is cut to the space left, if
+    that leaves at least ``min_truncated_tokens`` of text. With ``dedup_threshold``
+    set, a document whose word-shingle Jaccard similarity to an already kept,
+    higher-ranked document reaches the threshold is dropped as a near-duplicate.
     """
     limit = budget - reserve_output
     if limit <= 0:
@@ -131,14 +138,49 @@ def pack(
         decisions.append(Decision(item, "included", cost(item.text), "pinned", item.text))
 
     remaining = limit - pinned_cost
+    kept_docs: list[tuple[str, frozenset]] = []
     for item in sorted((i for i in items if not i.pinned), key=_selection_key):
+        sh = shingles(item.text) if item.kind == "document" else frozenset()
+        if dedup_threshold is not None and item.kind == "document":
+            dup = _near_duplicate(sh, kept_docs, dedup_threshold)
+            if dup is not None:
+                other, score = dup
+                decisions.append(
+                    Decision(item, "dropped", 0, f"near-duplicate of {other} (jaccard {score:.2f})")
+                )
+                continue
         c = cost(item.text)
+        room = remaining - overhead
         if c <= remaining:
             decisions.append(Decision(item, "included", c, "fits", item.text))
             remaining -= c
+        elif item.truncatable and room >= min_truncated_tokens:
+            cut = truncate_to_tokens(item.text, room, counter)
+            if cut and counter(cut) >= min_truncated_tokens:
+                c = cost(cut)
+                decisions.append(
+                    Decision(item, "truncated", c, f"cut from {counter(item.text)} to {c - overhead} tokens", cut)
+                )
+                remaining -= c
+            else:
+                decisions.append(Decision(item, "dropped", 0, f"no clean cut within {room} tokens"))
         else:
             decisions.append(
                 Decision(item, "dropped", 0, f"needs {c} tokens, {remaining} left")
             )
 
+        if item.kind == "document" and decisions[-1].kept:
+            kept_docs.append((item.id, sh))
+
     return PackResult(budget, reserve_output, limit, limit - remaining, decisions)
+
+
+def _near_duplicate(
+    sh: frozenset, kept: list[tuple[str, frozenset]], threshold: float
+) -> tuple[str, float] | None:
+    best: tuple[str, float] | None = None
+    for other_id, other_sh in kept:
+        score = jaccard(sh, other_sh)
+        if score >= threshold and (best is None or score > best[1]):
+            best = (other_id, score)
+    return best
