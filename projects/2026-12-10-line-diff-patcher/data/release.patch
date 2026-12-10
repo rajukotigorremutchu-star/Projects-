@@ -1,0 +1,46 @@
+--- a/src/billing.py
++++ b/src/billing.py
+@@ -1,14 +1,17 @@
+ """Invoice helpers for the sample service."""
+ 
+-TAX_RATE = 0.20
++from decimal import ROUND_HALF_UP, Decimal
+ 
++TAX_RATE = Decimal("0.20")
++CENT = Decimal("0.01")
+ 
++
+ def subtotal(items):
+-    return sum(item["price"] * item["qty"] for item in items)
++    return sum(Decimal(str(item["price"])) * item["qty"] for item in items)
+ 
+ 
+ def tax(amount):
+-    return amount * TAX_RATE
++    return (amount * TAX_RATE).quantize(CENT, rounding=ROUND_HALF_UP)
+ 
+ 
+ def total(items):
+@@ -20,5 +23,6 @@
+     lines = [f"Invoice for {customer}"]
+     for item in items:
+         lines.append(f"  {item['name']}: {item['price'] * item['qty']:.2f}")
++    lines.append(f"Tax: {tax(subtotal(items)):.2f}")
+     lines.append(f"Total: {total(items):.2f}")
+     return "\n".join(lines)
+--- a/settings.yaml
++++ b/settings.yaml
+@@ -1,4 +1,5 @@
+ service: billing
+ port: 8080
+-log_level: info
++log_level: warning
+ retries: 3
++timeout_seconds: 10
+\ No newline at end of file
+--- /dev/null
++++ b/NOTES.md
+@@ -0,0 +1,3 @@
++# Release notes
++
++- Use Decimal for money values.
