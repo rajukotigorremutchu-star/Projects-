@@ -1,0 +1,5 @@
+service: billing
+port: 8080
+log_level: warning
+retries: 3
+timeout_seconds: 10
