@@ -1,0 +1,6 @@
+{"order_id": 1001, "customer": {"id": 1, "email": "ana@example.com"}, "amount": 120, "currency": "EUR", "status": "paid", "items": [{"sku": "A-1", "qty": 2}], "note": "gift wrap"}
+{"order_id": 1002, "customer": {"id": 2, "email": "bo@example.com"}, "amount": 45, "currency": "EUR", "status": "paid", "items": [{"sku": "B-7", "qty": 1}]}
+{"order_id": 1003, "customer": {"id": 3, "email": "cy@example.com"}, "amount": 300, "currency": "USD", "status": "refunded", "items": [{"sku": "A-1", "qty": 1}, {"sku": "C-2", "qty": 4}]}
+{"order_id": 1004, "customer": {"id": 1, "email": "ana@example.com"}, "amount": 18, "currency": "EUR", "status": "paid", "items": []}
+{"order_id": 1005, "customer": {"id": 4, "email": "di@example.com"}, "amount": 76, "currency": "GBP", "status": "pending", "items": [{"sku": "D-9", "qty": 3}], "note": "call before delivery"}
+{"order_id": 1006, "customer": {"id": 5, "email": "ed@example.com"}, "amount": 230, "currency": "USD", "status": "paid", "items": [{"sku": "B-7", "qty": 2}]}
