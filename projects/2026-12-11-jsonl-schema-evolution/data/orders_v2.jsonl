@@ -1,0 +1,6 @@
+{"order_id": 2001, "customer": {"id": 6, "tier": "gold"}, "amount": 99.5, "currency": "EUR", "status": "paid", "channel": "web", "items": [{"sku": "A-1", "qty": 1, "discount": 0.1}]}
+{"order_id": 2002, "customer": {"id": 2, "tier": "basic"}, "amount": 45, "currency": "EUR", "status": null, "channel": "app", "items": [{"sku": "B-7", "qty": 1}]}
+{"order_id": 2003, "customer": {"id": 7, "tier": "basic"}, "amount": 12.25, "currency": "USD", "status": "paid", "channel": "web", "items": [{"sku": "C-2", "qty": 2}]}
+{"order_id": 2004, "customer": {"id": 1, "tier": "gold"}, "amount": 310, "currency": "EUR"
+[2005, "not an object"]
+{"order_id": 2006, "customer": {"id": 8, "tier": "silver"}, "amount": 64.0, "currency": "GBP", "status": "pending", "channel": "store", "items": [{"sku": "D-9", "qty": 1, "discount": 0.05}, {"sku": "A-1", "qty": 1}]}
