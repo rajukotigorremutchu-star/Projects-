@@ -121,10 +121,10 @@ def format_table(result: Dict[str, object]) -> str:
     lines = [f"alpha={result['alpha']}  calibration rows={result['n_calibration']}"]
     for name, s in result["methods"].items():
         size_key = "mean_width" if "mean_width" in s else "mean_set_size"
-        lines.append(f"{name:<11} coverage={s['coverage']:.4f} (target {s['target']})  "
+        lines.append(f"{name:<15} coverage={s['coverage']:.4f} (target {s['target']})  "
                      f"{size_key}={s[size_key]}  qhat={s['qhat']}")
         for g in s.get("groups", []):
-            lines.append(f"  {g['group']:<12} n={g['n']:<4} coverage={g['coverage']:.4f}  "
+            lines.append(f"  {g['group']:<14} n={g['n']:<4} coverage={g['coverage']:.4f}  "
                          f"mean_size={g['mean_size']:<8} {g['status']}")
     return "\n".join(lines)
 

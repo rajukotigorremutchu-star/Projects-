@@ -15,6 +15,7 @@ the inputs are its point predictions or class probabilities.
 from __future__ import annotations
 
 import math
+import random
 from typing import Dict, List, Mapping, Sequence, Tuple
 
 
@@ -218,6 +219,58 @@ class APSClassifier(_Fitted):
         return [self.predict_set(p) for p in probs]
 
 
+class RandomizedAPSClassifier(_Fitted):
+    """APS with the randomised score ``mass above y + u * p(y)``, ``u ~ U(0, 1)``.
+
+    Randomisation removes the conservativeness of plain APS: coverage is close to
+    ``1 - alpha`` instead of above it, and sets are smaller. The price is that
+    results depend on the random draws (seeded here for reproducibility) and a
+    set can be empty. Each row uses one ``u`` for all of its labels.
+    """
+
+    name = "aps-randomized"
+
+    def __init__(self, alpha: float = 0.1, seed: int = 0):
+        self.alpha = _check_alpha(alpha)
+        self.seed = seed
+        self._rng = random.Random(seed)
+
+    @staticmethod
+    def score(probs: Probs, label: str, u: float) -> float:
+        if label not in probs:
+            raise KeyError(f"label {label!r} not among predicted classes")
+        above = 0.0
+        for name, p in _ranked(probs):
+            if name == label:
+                return above + u * p
+            above += p
+        raise AssertionError("unreachable")
+
+    def fit(self, probs: Sequence[Probs], labels: Sequence[str]) -> "RandomizedAPSClassifier":
+        if len(probs) != len(labels):
+            raise ValueError("probs and labels must have the same length")
+        s = [self.score(p, y, self._rng.random()) for p, y in zip(probs, labels)]
+        self.qhat = conformal_quantile(s, self.alpha)
+        self.n_calibration = len(s)
+        return self
+
+    def predict_set(self, probs: Probs, u: float | None = None) -> List[str]:
+        q = self._require_fit()
+        if u is None:
+            u = self._rng.random()
+        out: List[str] = []
+        above = 0.0
+        for label, p in _ranked(probs):
+            if above + u * p > q:
+                break
+            out.append(label)
+            above += p
+        return out
+
+    def predict(self, probs: Sequence[Probs]) -> List[List[str]]:
+        return [self.predict_set(p) for p in probs]
+
+
 REGRESSORS: Dict[str, type] = {
     AbsoluteResidualRegressor.name: AbsoluteResidualRegressor,
     NormalizedResidualRegressor.name: NormalizedResidualRegressor,
@@ -225,4 +278,5 @@ REGRESSORS: Dict[str, type] = {
 CLASSIFIERS: Dict[str, type] = {
     LACClassifier.name: LACClassifier,
     APSClassifier.name: APSClassifier,
+    RandomizedAPSClassifier.name: RandomizedAPSClassifier,
 }
