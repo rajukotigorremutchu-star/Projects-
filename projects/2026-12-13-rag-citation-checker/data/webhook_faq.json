@@ -1,0 +1,27 @@
+{
+  "question": "How does the webhook service handle failed deliveries?",
+  "sources": [
+    {
+      "id": "kb-12",
+      "text": "Failed webhook deliveries are retried up to 5 times with exponential backoff. The first retry waits 30 seconds and each later retry doubles the wait. After the last attempt the event is moved to the dead-letter queue."
+    },
+    {
+      "id": "kb-19",
+      "text": "Responses with a 4xx status code are not retried, because the receiver rejected the payload. Only 5xx responses and connection timeouts trigger a retry. A timeout is any response slower than 10 seconds."
+    },
+    {
+      "id": "kb-23",
+      "text": "Every delivery carries an X-Signature header with an HMAC-SHA256 of the raw body. Receivers should verify the signature with their endpoint secret before trusting the payload. Secrets can be rotated from the dashboard without downtime."
+    }
+  ],
+  "answers": [
+    {
+      "name": "grounded",
+      "text": "Here is how it works. Failed deliveries are retried up to 5 times with exponential backoff [kb-12]. The first retry waits 30 seconds and each later retry doubles the wait [kb-12]. Only 5xx responses and connection timeouts trigger a retry, while 4xx responses are not retried [kb-19]. After the last attempt the event goes to the dead-letter queue [kb-12]. Receivers should verify the HMAC-SHA256 signature in the X-Signature header [kb-23]."
+    },
+    {
+      "name": "hallucinated",
+      "text": "Failed deliveries are retried up to 10 times with exponential backoff [kb-12]. Responses with a 4xx status code are retried, because the receiver rejected the payload [kb-19]. Receivers should verify the signature with their endpoint secret [kb-12]. Deliveries are encrypted with AES-256 before they leave the service [kb-23]. Signing secrets rotate automatically every 90 days [kb-31]. Events that still fail go to the dead-letter queue."
+    }
+  ]
+}
