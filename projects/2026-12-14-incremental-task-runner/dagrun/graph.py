@@ -69,12 +69,14 @@ class TaskGraph:
                 duration=float(duration),
             )
         graph = cls(tasks)
+        # Cycle search ignores unknown deps, so it is safe to run on a graph with
+        # bad references; reporting both at once saves a fix-and-retry round.
         problems.extend(graph._check_references())
-        if problems:
-            raise GraphError(problems)
         cycle = graph.find_cycle()
         if cycle:
-            raise GraphError(["dependency cycle: " + " -> ".join(cycle)])
+            problems.append("dependency cycle: " + " -> ".join(cycle))
+        if problems:
+            raise GraphError(problems)
         return graph
 
     @classmethod
