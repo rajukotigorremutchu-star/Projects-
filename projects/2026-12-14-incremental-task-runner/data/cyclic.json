@@ -1,0 +1,8 @@
+{
+  "tasks": [
+    {"name": "compile", "deps": ["codegen"]},
+    {"name": "codegen", "deps": ["schema"]},
+    {"name": "schema", "deps": ["compile"]},
+    {"name": "docs", "deps": ["compile", "missing_task"]}
+  ]
+}

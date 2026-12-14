@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    {
+      "name": "validate_regions",
+      "command": ["{python}", "scripts/validate_regions.py"],
+      "inputs": ["raw/regions.csv", "scripts/validate_regions.py"],
+      "duration": 0.5
+    },
+    {
+      "name": "clean",
+      "command": ["{python}", "scripts/clean.py"],
+      "inputs": ["raw/sales.csv", "scripts/clean.py"],
+      "outputs": ["build/clean.csv"],
+      "duration": 2
+    },
+    {
+      "name": "summarize",
+      "deps": ["clean", "validate_regions"],
+      "command": ["{python}", "scripts/summarize.py"],
+      "inputs": ["build/clean.csv", "raw/regions.csv", "scripts/summarize.py"],
+      "outputs": ["build/summary.json"],
+      "duration": 3
+    },
+    {
+      "name": "report",
+      "deps": ["summarize"],
+      "command": ["{python}", "scripts/report.py"],
+      "inputs": ["build/summary.json", "scripts/report.py"],
+      "outputs": ["build/report.md"],
+      "duration": 1
+    }
+  ]
+}
