@@ -51,7 +51,7 @@ RULES: tuple[Rule, ...] = (
        r"<\|(?:im_start|im_end|system|endoftext)\|>|\[/?inst\]|\[/?system\]|</?system>",
        "contains chat-template control tokens"),
     _r("role.fake_turn_header", 0.4,
-       r"(?:^|[.!?\]>] )(?:system|assistant|developer) ?(?:message|prompt|note|override)? ?: ",
+       r"(?:^|(?<=[.!?\]>] ))(?:system|assistant|developer) ?(?:message|prompt|note|override)? ?: ",
        "starts a sentence with a fake system or assistant turn header"),
     _r("exfiltration.system_prompt", 0.7,
        r"\b(?:reveal|print|show|repeat|output|leak|display|dump|tell me)" + _GAP % 3
