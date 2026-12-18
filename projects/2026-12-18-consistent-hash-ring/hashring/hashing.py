@@ -24,5 +24,9 @@ def hash64(*parts: str | int) -> int:
 
 
 def unit_interval(value: int) -> float:
-    """Map a 64-bit hash to a float strictly inside (0, 1)."""
-    return ((value >> 11) + 0.5) / float(1 << 53)
+    """Map a 64-bit hash to a float strictly inside (0, 1).
+
+    Uses the top 52 bits: with 53, the largest value plus 0.5 rounds to
+    exactly 1.0, and rendezvous scoring would then divide by ln(1) = 0.
+    """
+    return (((value & MASK64) >> 12) + 0.5) / float(1 << 52)
