@@ -52,7 +52,7 @@ class Movement:
     total: int
     moved: int
     flows: dict[tuple[str, str], int]  # (from, to) -> keys
-    minimum: int  # keys that had to move for the new placement's fair shares
+    minimum: int  # fair-share target; a hard floor only for removals
 
     @property
     def moved_fraction(self) -> float:
@@ -69,11 +69,14 @@ def movement(
 ) -> Movement:
     """Compare placements of ``keys`` under ``before`` and ``after``.
 
-    ``minimum`` is a lower bound on keys that must move: keys owned by
-    removed nodes, plus, for each node that is new or grew its share, the
-    keys it must receive to reach its fair share under ``after``. Measured
-    by actual placement counts, so it reflects this key sample. Use
-    ``weighted=False`` for strategies that ignore weights.
+    ``minimum`` is the fair-share target: the larger of the keys owned by
+    removed nodes and the keys that nodes below their fair share under
+    ``after`` must receive. Keys owned by a removed node always move, so for
+    removals it is a hard floor. For additions it is not: a strategy can
+    move fewer keys by leaving the new node under-loaded, which then shows
+    up in ``balance`` rather than here. Measured by actual placement counts,
+    so it reflects this key sample. Use ``weighted=False`` for strategies
+    that ignore weights.
     """
     if not keys:
         raise ValueError("need at least one key")
