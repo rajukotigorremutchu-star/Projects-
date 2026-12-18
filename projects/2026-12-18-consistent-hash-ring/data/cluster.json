@@ -1,0 +1,9 @@
+{
+  "vnodes": 160,
+  "nodes": {
+    "cache-a": 1,
+    "cache-b": 1,
+    "cache-c": 1,
+    "cache-d": 2
+  }
+}
