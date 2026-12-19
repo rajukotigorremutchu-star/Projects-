@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 import random
 
-from sketchprof.hashing import MASK64, hash64, index_pair
+from sketchprof.hashing import MASK64, hash64, row_hashes
 
 
 class SketchMismatch(ValueError):
@@ -91,8 +91,8 @@ class CountMinTopK:
     """
 
     def __init__(self, width: int = 2048, depth: int = 4, capacity: int = 64, seed: int = 0):
-        if width < 1 or depth < 1 or capacity < 1:
-            raise ValueError("width, depth and capacity must be positive")
+        if width < 1 or capacity < 1 or not 1 <= depth <= 16:
+            raise ValueError("width and capacity must be positive and depth within 1..16")
         self.width = width
         self.depth = depth
         self.capacity = capacity
@@ -102,8 +102,8 @@ class CountMinTopK:
         self.candidates: dict[str, int] = {}
 
     def _cells(self, value: str):
-        h1, h2 = index_pair(value, self.seed)
-        return [(row, (h1 + row * h2) % self.width) for row in range(self.depth)]
+        hashes = row_hashes(value, self.depth, self.seed)
+        return [(row, h % self.width) for row, h in enumerate(hashes)]
 
     def add(self, value: str, count: int = 1) -> None:
         self.total += count
