@@ -1,4 +1,4 @@
-"""Mergeable sketches: HyperLogLog distinct counts and Count-Min heavy hitters.
+"""Mergeable sketches: HyperLogLog, Count-Min heavy hitters and KLL quantiles.
 
 Every sketch here has ``merge`` (combine a sketch of another partition built
 with the same parameters) and ``to_dict``/``from_dict`` (JSON-friendly state,
@@ -8,6 +8,7 @@ so partitions can be profiled by separate jobs and combined later).
 from __future__ import annotations
 
 import math
+import random
 
 from sketchprof.hashing import MASK64, hash64, index_pair
 
@@ -158,3 +159,132 @@ class CountMinTopK:
         sk.table = [list(row) for row in state["table"]]
         sk.candidates = dict(state["candidates"])
         return sk
+
+
+class KLL:
+    """KLL quantile sketch (Karnin, Lang and Liberty, 2016) for floats.
+
+    Level ``h`` holds items of weight ``2**h``. When the sketch is full, the
+    lowest over-capacity level is sorted and every second item (random offset)
+    is promoted one level up, halving its count while doubling its weight.
+    Lower levels get geometrically smaller capacities (factor 2/3), so memory
+    stays around ``3k`` items. Rank error is roughly ``1.7 / k`` (about 0.85%
+    at k=200), not a guaranteed bound.
+
+    The random offsets come from a seeded ``random.Random`` so the same input
+    order always produces the same sketch.
+    """
+
+    C = 2.0 / 3.0
+
+    def __init__(self, k: int = 200, seed: int = 0):
+        if k < 8:
+            raise ValueError("k must be at least 8")
+        self.k = k
+        self.seed = seed
+        self.n = 0
+        self.min = math.inf
+        self.max = -math.inf
+        self.levels: list[list[float]] = [[]]
+        self._rng = _rng(seed, 0)
+
+    def _capacity(self, level: int) -> int:
+        depth = len(self.levels) - level - 1
+        return max(2, int(math.ceil(self.k * self.C ** depth)))
+
+    def _max_size(self) -> int:
+        return sum(self._capacity(h) for h in range(len(self.levels)))
+
+    def size(self) -> int:
+        return sum(len(level) for level in self.levels)
+
+    def add(self, x: float) -> None:
+        x = float(x)
+        if math.isnan(x):
+            raise ValueError("KLL does not accept NaN")
+        self.n += 1
+        self.min = min(self.min, x)
+        self.max = max(self.max, x)
+        self.levels[0].append(x)
+        if self.size() >= self._max_size():
+            self._compress()
+
+    def _compress(self) -> None:
+        for h in range(len(self.levels)):
+            if len(self.levels[h]) >= self._capacity(h):
+                if h + 1 == len(self.levels):
+                    self.levels.append([])
+                items = sorted(self.levels[h])
+                leftover = [items.pop()] if len(items) % 2 else []
+                offset = self._rng.randint(0, 1)
+                self.levels[h + 1].extend(items[offset::2])
+                self.levels[h] = leftover
+                if self.size() < self._max_size():
+                    return
+
+    def _weighted(self) -> list[tuple[float, int]]:
+        pairs = [(x, 1 << h) for h, level in enumerate(self.levels) for x in level]
+        pairs.sort()
+        return pairs
+
+    def rank(self, x: float) -> float:
+        """Estimated fraction of added values that are <= x."""
+        if self.n == 0:
+            raise ValueError("empty sketch")
+        pairs = self._weighted()
+        total = sum(w for _, w in pairs)
+        return sum(w for v, w in pairs if v <= x) / total
+
+    def quantile(self, q: float) -> float:
+        """Smallest retained value whose estimated rank reaches ``q``."""
+        if not 0.0 <= q <= 1.0:
+            raise ValueError("q must be within [0, 1]")
+        if self.n == 0:
+            raise ValueError("empty sketch")
+        if q == 0.0:
+            return self.min
+        if q == 1.0:
+            return self.max
+        pairs = self._weighted()
+        total = sum(w for _, w in pairs)
+        target = q * total
+        running = 0
+        for v, w in pairs:
+            running += w
+            if running >= target:
+                return v
+        return self.max
+
+    def merge(self, other: "KLL") -> None:
+        if self.k != other.k:
+            raise SketchMismatch("KLL sketches need the same k")
+        while len(self.levels) < len(other.levels):
+            self.levels.append([])
+        for h, level in enumerate(other.levels):
+            self.levels[h].extend(level)
+        self.n += other.n
+        self.min = min(self.min, other.min)
+        self.max = max(self.max, other.max)
+        while self.size() >= self._max_size():
+            self._compress()
+
+    def to_dict(self) -> dict:
+        return {
+            "k": self.k, "seed": self.seed, "n": self.n,
+            "min": self.min if self.n else None, "max": self.max if self.n else None,
+            "levels": self.levels,
+        }
+
+    @classmethod
+    def from_dict(cls, state: dict) -> "KLL":
+        sk = cls(state["k"], state["seed"])
+        sk.n = state["n"]
+        if sk.n:
+            sk.min, sk.max = state["min"], state["max"]
+        sk.levels = [list(map(float, level)) for level in state["levels"]] or [[]]
+        sk._rng = _rng(sk.seed, sk.n)  # deterministic continuation after a reload
+        return sk
+
+
+def _rng(seed: int, n: int) -> random.Random:
+    return random.Random(seed * 1_000_003 + n)
