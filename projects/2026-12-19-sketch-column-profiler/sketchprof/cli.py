@@ -83,7 +83,9 @@ def render(report: dict) -> str:
             f"\n{c['column']} ({c['type']}): nulls {c['nulls']} ({c['null_rate']:.1%}), "
             f"~{c['distinct_estimate']} distinct [{lo}, {hi}]"
         )
-        if c["top_values"]:
+        if c["near_unique"]:
+            lines.append("  near-unique: top values omitted")
+        elif c["top_values"]:
             tops = ", ".join(f"{t['value']}={t['count_upper']}" for t in c["top_values"])
             lines.append(f"  top: {tops}")
         if "numeric" in c:

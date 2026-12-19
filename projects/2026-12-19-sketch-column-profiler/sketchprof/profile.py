@@ -10,6 +10,7 @@ from sketchprof.sketches import KLL, CountMinTopK, HyperLogLog
 
 NULL_TOKENS = frozenset({"", "null", "NULL", "None", "NA", "N/A", "nan", "NaN"})
 STATE_VERSION = 1
+NEAR_UNIQUE = 0.95  # distinct / non-null ratio above which top values are hidden
 
 
 @dataclass(frozen=True)
@@ -98,11 +99,19 @@ class ColumnProfile:
             "null_rate": round(self.nulls / self.rows, 4) if self.rows else 0.0,
             "distinct_estimate": round(est),
             "distinct_range_2se": [round(est * (1 - 2 * err)), round(min(self.non_null, est * (1 + 2 * err)))],
-            "top_values": [
-                {"value": v, "count_upper": c, "count_lower": max(0, c - math.floor(self.frequent.error_bound()))}
-                for v, c in self.frequent.top(top)
-            ],
+            "near_unique": False,
+            "top_values": [],
         }
+        if self.non_null and est >= NEAR_UNIQUE * self.non_null:
+            # every value is (almost) unique, so the "heaviest" ones are just
+            # Count-Min collisions; listing them would be misleading
+            out["near_unique"] = True
+        else:
+            slack = math.floor(self.frequent.error_bound())
+            out["top_values"] = [
+                {"value": v, "count_upper": c, "count_lower": max(0, c - slack)}
+                for v, c in self.frequent.top(top)
+            ]
         if self.numeric:
             k = self.quantiles
             out["numeric"] = {
