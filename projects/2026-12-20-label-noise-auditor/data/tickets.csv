@@ -1,0 +1,601 @@
+ticket_id,text,label,true_label
+T0001,Urgent: tracking number shows no updates order shipped to the old address,shipping,shipping
+T0002,the courier left the parcel at the wrong address,shipping,shipping
+T0003,"Hello, export button does nothing on Safari dark mode breaks the layout how do i delete my account",technical,technical
+T0004,my username is locked after failed logins Order 4821.,account,account
+T0005,"Hi team, I cannot reset my password Thanks.",account,account
+T0006,Urgent: parcel stuck in customs,shipping,shipping
+T0007,dark mode breaks the layout dark mode breaks the layout page loads forever on the dashboard This is the second time I ask.,technical,technical
+T0008,Urgent: my invoice shows the wrong amount my invoice shows the wrong amount,account,billing
+T0009,Quick question: I cannot reset my password two factor code never arrives,account,account
+T0010,Urgent: box arrived damaged and items broken box arrived damaged and items broken,shipping,shipping
+T0011,"Hello, update the name on my profile",account,account
+T0012,"Hello, can I change the delivery address parcel stuck in customs Please help asap.",shipping,shipping
+T0013,Urgent: two factor code never arrives Please help asap.,account,account
+T0014,two factor code never arrives Please help asap.,technical,account
+T0015,"Hello, box arrived damaged and items broken delivery is a week late Please help asap.",shipping,shipping
+T0016,Urgent: the API returns a timeout notifications are not showing up Thanks.,technical,technical
+T0017,how do I delete my account Order 4821.,account,account
+T0018,Urgent: why did the price go up on my bill Please help asap.,billing,billing
+T0019,Urgent: notifications are not showing up please refund the duplicate charge,technical,technical
+T0020,"Hello, how do I delete my account please change the email on my account can i change the delivery address",account,account
+T0021,Quick question: tracking number shows no updates order shipped to the old address,shipping,shipping
+T0022,"Hello, please change the email on my account",account,account
+T0023,the courier left the parcel at the wrong address tracking number shows no updates This is the second time I ask.,shipping,shipping
+T0024,Urgent: two factor code never arrives please change the email on my account Please help asap.,account,account
+T0025,Quick question: cancel the annual plan and refund This is the second time I ask.,billing,billing
+T0026,Quick question: dark mode breaks the layout sync stopped working after the update,technical,technical
+T0027,parcel stuck in customs order shipped to the old address This is the second time I ask.,shipping,shipping
+T0028,Quick question: login link expired immediately This is the second time I ask.,account,account
+T0029,Quick question: why did the price go up on my bill,billing,billing
+T0030,"Hello, how do I delete my account the courier left the parcel at the wrong address Order 4821.",account,account
+T0031,my username is locked after failed logins update the name on my profile This is the second time I ask.,account,account
+T0032,box arrived damaged and items broken Order 4821.,technical,shipping
+T0033,"Hi team, login link expired immediately my username is locked after failed logins",account,account
+T0034,"Hello, please refund the duplicate charge please refund the duplicate charge Order 4821.",billing,billing
+T0035,"Hello, my package has not arrived yet my username is locked after failed logins",shipping,shipping
+T0036,the courier left the parcel at the wrong address parcel stuck in customs This is the second time I ask.,shipping,shipping
+T0037,the courier left the parcel at the wrong address can i change the delivery address Thanks.,shipping,shipping
+T0038,Urgent: box arrived damaged and items broken,shipping,shipping
+T0039,login link expired immediately update the name on my profile Thanks.,billing,account
+T0040,please refund the duplicate charge please refund the duplicate charge my package has not arrived yet Thanks.,billing,billing
+T0041,Quick question: can I change the delivery address,shipping,shipping
+T0042,"Hi team, merge my two accounts login link expired immediately",account,account
+T0043,Quick question: please change the email on my account how do i delete my account,account,account
+T0044,sync stopped working after the update This is the second time I ask.,technical,technical
+T0045,box arrived damaged and items broken This is the second time I ask.,shipping,shipping
+T0046,Urgent: need a receipt for the last payment,billing,billing
+T0047,Urgent: can I change the delivery address This is the second time I ask.,shipping,shipping
+T0048,Quick question: update the name on my profile i was charged twice this month This is the second time I ask.,account,account
+T0049,"Hi team, can I change the delivery address Order 4821.",account,shipping
+T0050,update the name on my profile how do i delete my account Order 4821.,account,account
+T0051,Urgent: can I change the delivery address,shipping,shipping
+T0052,"Hi team, the card payment failed but money left",billing,billing
+T0053,the app crashes when I open settings Please help asap.,technical,technical
+T0054,"Hi team, sync stopped working after the update Thanks.",technical,technical
+T0055,"Hi team, my username is locked after failed logins",account,account
+T0056,error 500 when uploading a file Please help asap.,technical,technical
+T0057,"Hi team, tracking number shows no updates tracking number shows no updates",billing,shipping
+T0058,"Hello, box arrived damaged and items broken Order 4821.",shipping,shipping
+T0059,login link expired immediately my username is locked after failed logins,account,account
+T0060,dark mode breaks the layout page loads forever on the dashboard,technical,technical
+T0061,my invoice shows the wrong amount please refund the duplicate charge tracking number shows no updates Order 4821.,billing,billing
+T0062,please change the email on my account two factor code never arrives please refund the duplicate charge Order 4821.,account,account
+T0063,please change the email on my account This is the second time I ask.,account,account
+T0064,Urgent: my package has not arrived yet,shipping,shipping
+T0065,Urgent: need a receipt for the last payment This is the second time I ask.,billing,billing
+T0066,"Hi team, can I change the delivery address Order 4821.",shipping,shipping
+T0067,"Hi team, how do I delete my account This is the second time I ask.",account,account
+T0068,Urgent: the API returns a timeout please refund the duplicate charge Order 4821.,technical,technical
+T0069,Urgent: the card payment failed but money left,billing,billing
+T0070,my invoice shows the wrong amount my username is locked after failed logins Order 4821.,billing,billing
+T0071,merge my two accounts This is the second time I ask.,account,account
+T0072,"Hi team, my invoice shows the wrong amount Order 4821.",billing,billing
+T0073,Quick question: delivery is a week late box arrived damaged and items broken This is the second time I ask.,shipping,shipping
+T0074,"Hello, my invoice shows the wrong amount notifications are not showing up",technical,billing
+T0075,Urgent: how do I delete my account delivery is a week late,account,account
+T0076,Quick question: notifications are not showing up Order 4821.,technical,technical
+T0077,Quick question: cancel the annual plan and refund the card payment failed but money left Thanks.,billing,billing
+T0078,Quick question: merge my two accounts Order 4821.,account,account
+T0079,Urgent: cancel the annual plan and refund Please help asap.,billing,billing
+T0080,"Hi team, login link expired immediately",account,account
+T0081,"Hello, the app crashes when I open settings This is the second time I ask.",technical,technical
+T0082,Quick question: merge my two accounts,account,account
+T0083,cancel the annual plan and refund cancel the annual plan and refund,billing,billing
+T0084,why did the price go up on my bill sync stopped working after the update,billing,billing
+T0085,can I change the delivery address This is the second time I ask.,shipping,shipping
+T0086,"Hi team, how do I delete my account This is the second time I ask.",account,account
+T0087,Quick question: export button does nothing on Safari delivery is a week late,technical,technical
+T0088,Urgent: order shipped to the old address delivery is a week late Please help asap.,shipping,shipping
+T0089,how do I delete my account login link expired immediately the card payment failed but money left Please help asap.,account,account
+T0090,the app crashes when I open settings Please help asap.,technical,technical
+T0091,Urgent: merge my two accounts Order 4821.,account,account
+T0092,"Hello, error 500 when uploading a file Order 4821.",technical,technical
+T0093,Urgent: I cannot reset my password i cannot reset my password i was charged twice this month,account,account
+T0094,Quick question: I cannot reset my password Thanks.,account,account
+T0095,I was charged twice this month notifications are not showing up Order 4821.,billing,billing
+T0096,"Hi team, why did the price go up on my bill",billing,billing
+T0097,"Hello, the app crashes when I open settings export button does nothing on safari",technical,technical
+T0098,Urgent: update the name on my profile,account,account
+T0099,Quick question: VAT is missing on the invoice This is the second time I ask.,billing,billing
+T0100,"Hello, can I change the delivery address This is the second time I ask.",technical,shipping
+T0101,I cannot reset my password update the name on my profile,account,account
+T0102,I was charged twice this month the card payment failed but money left login link expired immediately Please help asap.,billing,billing
+T0103,login link expired immediately Order 4821.,account,account
+T0104,"Hello, order shipped to the old address",shipping,shipping
+T0105,"Hi team, the API returns a timeout",technical,technical
+T0106,two factor code never arrives the card payment failed but money left,account,account
+T0107,"Hello, please refund the duplicate charge This is the second time I ask.",billing,billing
+T0108,"Hi team, the courier left the parcel at the wrong address i cannot reset my password Order 4821.",shipping,shipping
+T0109,Quick question: the courier left the parcel at the wrong address my package has not arrived yet Thanks.,shipping,shipping
+T0110,"Hello, please refund the duplicate charge the card payment failed but money left",shipping,billing
+T0111,Quick question: how do I delete my account,account,account
+T0112,delivery is a week late Thanks.,shipping,shipping
+T0113,"Hi team, the API returns a timeout dark mode breaks the layout",technical,technical
+T0114,dark mode breaks the layout the app crashes when i open settings,technical,technical
+T0115,export button does nothing on Safari the app crashes when i open settings,technical,technical
+T0116,Urgent: please refund the duplicate charge,billing,billing
+T0117,login link expired immediately login link expired immediately This is the second time I ask.,account,account
+T0118,VAT is missing on the invoice merge my two accounts,billing,billing
+T0119,"Hi team, need a receipt for the last payment",billing,billing
+T0120,Quick question: two factor code never arrives update the name on my profile,technical,account
+T0121,VAT is missing on the invoice vat is missing on the invoice i was charged twice this month Order 4821.,billing,billing
+T0122,"Hello, I was charged twice this month my invoice shows the wrong amount Please help asap.",billing,billing
+T0123,cancel the annual plan and refund i was charged twice this month Please help asap.,billing,billing
+T0124,my invoice shows the wrong amount Thanks.,account,billing
+T0125,the courier left the parcel at the wrong address Thanks.,shipping,shipping
+T0126,"Hello, delivery is a week late delivery is a week late Order 4821.",shipping,shipping
+T0127,Quick question: merge my two accounts the card payment failed but money left,account,account
+T0128,sync stopped working after the update,technical,technical
+T0129,Quick question: VAT is missing on the invoice why did the price go up on my bill,billing,billing
+T0130,Urgent: my invoice shows the wrong amount Please help asap.,billing,billing
+T0131,"Hi team, please change the email on my account please change the email on my account Order 4821.",technical,account
+T0132,"Hello, I cannot reset my password my username is locked after failed logins This is the second time I ask.",shipping,account
+T0133,"Hello, error 500 when uploading a file This is the second time I ask.",technical,technical
+T0134,export button does nothing on Safari the api returns a timeout,technical,technical
+T0135,Quick question: cancel the annual plan and refund Thanks.,technical,billing
+T0136,login link expired immediately This is the second time I ask.,account,account
+T0137,the courier left the parcel at the wrong address Thanks.,shipping,shipping
+T0138,please refund the duplicate charge,billing,billing
+T0139,Quick question: need a receipt for the last payment why did the price go up on my bill,billing,billing
+T0140,"Hello, I was charged twice this month This is the second time I ask.",billing,billing
+T0141,tracking number shows no updates tracking number shows no updates This is the second time I ask.,shipping,shipping
+T0142,"Hi team, export button does nothing on Safari",technical,technical
+T0143,Urgent: merge my two accounts please change the email on my account This is the second time I ask.,account,account
+T0144,Quick question: update the name on my profile Please help asap.,account,account
+T0145,merge my two accounts i cannot reset my password Please help asap.,account,account
+T0146,Urgent: the card payment failed but money left Please help asap.,billing,billing
+T0147,"Hi team, VAT is missing on the invoice why did the price go up on my bill",billing,billing
+T0148,Urgent: update the name on my profile how do i delete my account Please help asap.,account,account
+T0149,Quick question: need a receipt for the last payment my invoice shows the wrong amount Thanks.,billing,billing
+T0150,Urgent: dark mode breaks the layout Order 4821.,technical,technical
+T0151,"Hello, my username is locked after failed logins This is the second time I ask.",account,account
+T0152,I cannot reset my password Order 4821.,account,account
+T0153,Quick question: the API returns a timeout Thanks.,technical,technical
+T0154,notifications are not showing up dark mode breaks the layout,shipping,technical
+T0155,"Hello, parcel stuck in customs This is the second time I ask.",shipping,shipping
+T0156,"Hi team, delivery is a week late",shipping,shipping
+T0157,"Hello, merge my two accounts update the name on my profile Order 4821.",account,account
+T0158,"Hello, box arrived damaged and items broken This is the second time I ask.",shipping,shipping
+T0159,"Hi team, how do I delete my account Please help asap.",account,account
+T0160,"Hello, my invoice shows the wrong amount This is the second time I ask.",billing,billing
+T0161,"Hi team, tracking number shows no updates Thanks.",shipping,shipping
+T0162,update the name on my profile how do i delete my account,account,account
+T0163,Quick question: tracking number shows no updates Thanks.,shipping,shipping
+T0164,box arrived damaged and items broken delivery is a week late,shipping,shipping
+T0165,Quick question: how do I delete my account i cannot reset my password,account,account
+T0166,"Hi team, delivery is a week late Thanks.",shipping,shipping
+T0167,"Hello, dark mode breaks the layout",technical,technical
+T0168,Quick question: merge my two accounts update the name on my profile Thanks.,account,account
+T0169,I cannot reset my password please change the email on my account the app crashes when i open settings Thanks.,account,account
+T0170,"Hello, two factor code never arrives Please help asap.",account,account
+T0171,Urgent: I cannot reset my password my username is locked after failed logins,account,account
+T0172,Quick question: box arrived damaged and items broken Order 4821.,shipping,shipping
+T0173,my package has not arrived yet Thanks.,shipping,shipping
+T0174,"Hi team, update the name on my profile Please help asap.",account,account
+T0175,how do I delete my account,account,account
+T0176,Urgent: parcel stuck in customs Thanks.,shipping,shipping
+T0177,"Hello, can I change the delivery address This is the second time I ask.",shipping,shipping
+T0178,"Hello, I was charged twice this month why did the price go up on my bill",billing,billing
+T0179,Urgent: page loads forever on the dashboard cancel the annual plan and refund Please help asap.,technical,technical
+T0180,my username is locked after failed logins Please help asap.,account,account
+T0181,Urgent: VAT is missing on the invoice cancel the annual plan and refund,billing,billing
+T0182,error 500 when uploading a file notifications are not showing up Thanks.,technical,technical
+T0183,VAT is missing on the invoice the card payment failed but money left This is the second time I ask.,billing,billing
+T0184,order shipped to the old address tracking number shows no updates,account,shipping
+T0185,delivery is a week late delivery is a week late Order 4821.,shipping,shipping
+T0186,two factor code never arrives the courier left the parcel at the wrong address Thanks.,account,account
+T0187,Quick question: order shipped to the old address Please help asap.,shipping,shipping
+T0188,Urgent: please refund the duplicate charge the card payment failed but money left Please help asap.,billing,billing
+T0189,box arrived damaged and items broken,shipping,shipping
+T0190,Quick question: export button does nothing on Safari This is the second time I ask.,technical,technical
+T0191,"Hi team, merge my two accounts",account,account
+T0192,I cannot reset my password,account,account
+T0193,the card payment failed but money left cancel the annual plan and refund Thanks.,billing,billing
+T0194,I cannot reset my password two factor code never arrives,account,account
+T0195,"Hi team, update the name on my profile Order 4821.",account,account
+T0196,Quick question: need a receipt for the last payment Thanks.,billing,billing
+T0197,"Hi team, merge my two accounts Please help asap.",account,account
+T0198,"Hi team, I cannot reset my password my username is locked after failed logins",account,account
+T0199,Quick question: VAT is missing on the invoice need a receipt for the last payment Please help asap.,shipping,billing
+T0200,please refund the duplicate charge please refund the duplicate charge Please help asap.,billing,billing
+T0201,Quick question: the card payment failed but money left,billing,billing
+T0202,Urgent: need a receipt for the last payment need a receipt for the last payment my package has not arrived yet,billing,billing
+T0203,two factor code never arrives Order 4821.,account,account
+T0204,update the name on my profile the app crashes when i open settings Thanks.,account,account
+T0205,Urgent: the card payment failed but money left Order 4821.,account,billing
+T0206,"Hello, merge my two accounts",account,account
+T0207,"Hello, I cannot reset my password",account,account
+T0208,error 500 when uploading a file sync stopped working after the update This is the second time I ask.,technical,technical
+T0209,Quick question: how do I delete my account This is the second time I ask.,account,account
+T0210,delivery is a week late box arrived damaged and items broken Please help asap.,shipping,shipping
+T0211,cancel the annual plan and refund vat is missing on the invoice Order 4821.,billing,billing
+T0212,"Hello, how do I delete my account i cannot reset my password",account,account
+T0213,"Hi team, how do I delete my account merge my two accounts Thanks.",account,account
+T0214,"Hello, how do I delete my account two factor code never arrives This is the second time I ask.",account,account
+T0215,"Hi team, box arrived damaged and items broken Order 4821.",account,shipping
+T0216,"Hello, dark mode breaks the layout Order 4821.",technical,technical
+T0217,delivery is a week late,shipping,shipping
+T0218,"Hello, please refund the duplicate charge Thanks.",billing,billing
+T0219,VAT is missing on the invoice vat is missing on the invoice,billing,billing
+T0220,Urgent: update the name on my profile This is the second time I ask.,account,account
+T0221,I was charged twice this month Thanks.,billing,billing
+T0222,Urgent: I cannot reset my password my username is locked after failed logins Thanks.,account,account
+T0223,VAT is missing on the invoice why did the price go up on my bill Thanks.,billing,billing
+T0224,"Hello, how do I delete my account",account,account
+T0225,"Hello, the card payment failed but money left my invoice shows the wrong amount Order 4821.",billing,billing
+T0226,Quick question: the app crashes when I open settings,technical,technical
+T0227,Quick question: my username is locked after failed logins This is the second time I ask.,account,account
+T0228,the courier left the parcel at the wrong address Please help asap.,shipping,shipping
+T0229,"Hello, update the name on my profile login link expired immediately",account,account
+T0230,"Hi team, VAT is missing on the invoice Order 4821.",billing,billing
+T0231,the card payment failed but money left Thanks.,billing,billing
+T0232,order shipped to the old address Please help asap.,shipping,shipping
+T0233,Quick question: parcel stuck in customs tracking number shows no updates,shipping,shipping
+T0234,cancel the annual plan and refund the card payment failed but money left This is the second time I ask.,billing,billing
+T0235,Urgent: order shipped to the old address Order 4821.,shipping,shipping
+T0236,Quick question: I was charged twice this month my invoice shows the wrong amount This is the second time I ask.,billing,billing
+T0237,Urgent: the courier left the parcel at the wrong address my package has not arrived yet Please help asap.,shipping,shipping
+T0238,Urgent: the courier left the parcel at the wrong address can i change the delivery address Order 4821.,shipping,shipping
+T0239,login link expired immediately login link expired immediately Order 4821.,account,account
+T0240,the app crashes when I open settings export button does nothing on safari Please help asap.,technical,technical
+T0241,how do I delete my account,technical,account
+T0242,"Hi team, please refund the duplicate charge why did the price go up on my bill This is the second time I ask.",billing,billing
+T0243,parcel stuck in customs,shipping,shipping
+T0244,Urgent: please refund the duplicate charge,billing,billing
+T0245,cancel the annual plan and refund merge my two accounts,billing,billing
+T0246,"Hello, the card payment failed but money left Order 4821.",billing,billing
+T0247,delivery is a week late Thanks.,shipping,shipping
+T0248,I was charged twice this month my package has not arrived yet Please help asap.,billing,billing
+T0249,how do I delete my account login link expired immediately Order 4821.,account,account
+T0250,"Hello, error 500 when uploading a file Please help asap.",technical,technical
+T0251,sync stopped working after the update error 500 when uploading a file,technical,technical
+T0252,"Hello, I cannot reset my password Order 4821.",account,account
+T0253,Urgent: update the name on my profile box arrived damaged and items broken Order 4821.,account,account
+T0254,I cannot reset my password merge my two accounts Thanks.,account,account
+T0255,why did the price go up on my bill i was charged twice this month,billing,billing
+T0256,"Hi team, why did the price go up on my bill vat is missing on the invoice how do i delete my account Thanks.",billing,billing
+T0257,the app crashes when I open settings,technical,technical
+T0258,Quick question: tracking number shows no updates can i change the delivery address This is the second time I ask.,shipping,shipping
+T0259,my username is locked after failed logins two factor code never arrives,account,account
+T0260,merge my two accounts i cannot reset my password Please help asap.,account,account
+T0261,"Hi team, parcel stuck in customs This is the second time I ask.",shipping,shipping
+T0262,"Hello, dark mode breaks the layout Order 4821.",technical,technical
+T0263,please change the email on my account,account,account
+T0264,delivery is a week late Thanks.,shipping,shipping
+T0265,Urgent: sync stopped working after the update error 500 when uploading a file Please help asap.,technical,technical
+T0266,"Hi team, notifications are not showing up error 500 when uploading a file Thanks.",technical,technical
+T0267,Urgent: tracking number shows no updates my package has not arrived yet Thanks.,account,shipping
+T0268,order shipped to the old address Please help asap.,technical,shipping
+T0269,"Hello, export button does nothing on Safari export button does nothing on safari Please help asap.",technical,technical
+T0270,"Hi team, I cannot reset my password update the name on my profile",account,account
+T0271,the card payment failed but money left cancel the annual plan and refund This is the second time I ask.,billing,billing
+T0272,Urgent: tracking number shows no updates my package has not arrived yet Thanks.,shipping,shipping
+T0273,"Hello, the courier left the parcel at the wrong address box arrived damaged and items broken",shipping,shipping
+T0274,please refund the duplicate charge vat is missing on the invoice i cannot reset my password This is the second time I ask.,billing,billing
+T0275,Quick question: error 500 when uploading a file,technical,technical
+T0276,"Hi team, box arrived damaged and items broken can i change the delivery address",shipping,shipping
+T0277,"Hi team, why did the price go up on my bill",billing,billing
+T0278,VAT is missing on the invoice the card payment failed but money left,technical,billing
+T0279,Quick question: the courier left the parcel at the wrong address,shipping,shipping
+T0280,my invoice shows the wrong amount why did the price go up on my bill the card payment failed but money left Thanks.,billing,billing
+T0281,"Hi team, two factor code never arrives two factor code never arrives i was charged twice this month Please help asap.",account,account
+T0282,my username is locked after failed logins,account,account
+T0283,"Hi team, my username is locked after failed logins Order 4821.",account,account
+T0284,can I change the delivery address delivery is a week late Thanks.,shipping,shipping
+T0285,my package has not arrived yet my package has not arrived yet Please help asap.,shipping,shipping
+T0286,my username is locked after failed logins,account,account
+T0287,"Hi team, need a receipt for the last payment This is the second time I ask.",billing,billing
+T0288,"Hi team, why did the price go up on my bill my invoice shows the wrong amount Order 4821.",billing,billing
+T0289,tracking number shows no updates,shipping,shipping
+T0290,Urgent: my username is locked after failed logins merge my two accounts Please help asap.,account,account
+T0291,parcel stuck in customs Thanks.,shipping,shipping
+T0292,how do I delete my account Order 4821.,account,account
+T0293,"Hello, my invoice shows the wrong amount This is the second time I ask.",billing,billing
+T0294,dark mode breaks the layout,technical,technical
+T0295,Quick question: order shipped to the old address can i change the delivery address,shipping,shipping
+T0296,how do I delete my account,account,account
+T0297,"Hello, order shipped to the old address",shipping,shipping
+T0298,box arrived damaged and items broken Order 4821.,shipping,shipping
+T0299,notifications are not showing up,technical,technical
+T0300,Urgent: update the name on my profile Thanks.,account,account
+T0301,"Hello, two factor code never arrives",technical,account
+T0302,"Hi team, the courier left the parcel at the wrong address parcel stuck in customs This is the second time I ask.",shipping,shipping
+T0303,Quick question: order shipped to the old address parcel stuck in customs Order 4821.,shipping,shipping
+T0304,cancel the annual plan and refund need a receipt for the last payment page loads forever on the dashboard,account,billing
+T0305,Urgent: two factor code never arrives Order 4821.,account,account
+T0306,VAT is missing on the invoice,billing,billing
+T0307,Quick question: box arrived damaged and items broken order shipped to the old address Order 4821.,technical,shipping
+T0308,the courier left the parcel at the wrong address my package has not arrived yet Thanks.,shipping,shipping
+T0309,update the name on my profile,account,account
+T0310,how do I delete my account Thanks.,account,account
+T0311,"Hi team, please refund the duplicate charge",billing,billing
+T0312,my invoice shows the wrong amount why did the price go up on my bill Thanks.,billing,billing
+T0313,my package has not arrived yet Thanks.,shipping,shipping
+T0314,Urgent: box arrived damaged and items broken,shipping,shipping
+T0315,"Hi team, I cannot reset my password two factor code never arrives",account,account
+T0316,why did the price go up on my bill need a receipt for the last payment Please help asap.,billing,billing
+T0317,Quick question: the app crashes when I open settings,technical,technical
+T0318,Quick question: the courier left the parcel at the wrong address Thanks.,shipping,shipping
+T0319,the courier left the parcel at the wrong address can i change the delivery address Order 4821.,shipping,shipping
+T0320,"Hello, I was charged twice this month why did the price go up on my bill Thanks.",technical,billing
+T0321,Quick question: box arrived damaged and items broken order shipped to the old address why did the price go up on my bill Order 4821.,billing,shipping
+T0322,I was charged twice this month Order 4821.,billing,billing
+T0323,Quick question: cancel the annual plan and refund cancel the annual plan and refund Please help asap.,billing,billing
+T0324,my package has not arrived yet Please help asap.,shipping,shipping
+T0325,Quick question: login link expired immediately This is the second time I ask.,account,account
+T0326,Urgent: please refund the duplicate charge This is the second time I ask.,billing,billing
+T0327,Urgent: my package has not arrived yet i cannot reset my password This is the second time I ask.,shipping,shipping
+T0328,Urgent: the app crashes when I open settings Thanks.,technical,technical
+T0329,"Hi team, notifications are not showing up the courier left the parcel at the wrong address Thanks.",technical,technical
+T0330,"Hi team, why did the price go up on my bill the courier left the parcel at the wrong address",billing,billing
+T0331,Urgent: my invoice shows the wrong amount cancel the annual plan and refund Thanks.,billing,billing
+T0332,Urgent: merge my two accounts please change the email on my account Please help asap.,account,account
+T0333,please refund the duplicate charge Please help asap.,billing,billing
+T0334,"Hello, please change the email on my account",account,account
+T0335,merge my two accounts Please help asap.,account,account
+T0336,"Hi team, parcel stuck in customs please change the email on my account",shipping,shipping
+T0337,Urgent: cancel the annual plan and refund i was charged twice this month please change the email on my account Please help asap.,account,billing
+T0338,the app crashes when I open settings Order 4821.,technical,technical
+T0339,"Hi team, my invoice shows the wrong amount the card payment failed but money left Thanks.",billing,billing
+T0340,"Hello, dark mode breaks the layout the app crashes when i open settings Thanks.",technical,technical
+T0341,"Hello, cancel the annual plan and refund Order 4821.",billing,billing
+T0342,"Hi team, need a receipt for the last payment Thanks.",billing,billing
+T0343,"Hello, need a receipt for the last payment This is the second time I ask.",billing,billing
+T0344,Quick question: I was charged twice this month Please help asap.,billing,billing
+T0345,Urgent: notifications are not showing up export button does nothing on safari please change the email on my account,technical,technical
+T0346,update the name on my profile Thanks.,account,account
+T0347,notifications are not showing up This is the second time I ask.,technical,technical
+T0348,"Hi team, please refund the duplicate charge Order 4821.",billing,billing
+T0349,Urgent: cancel the annual plan and refund why did the price go up on my bill Please help asap.,billing,billing
+T0350,"Hi team, my package has not arrived yet Thanks.",shipping,shipping
+T0351,Quick question: dark mode breaks the layout sync stopped working after the update Thanks.,technical,technical
+T0352,"Hello, I was charged twice this month Thanks.",billing,billing
+T0353,two factor code never arrives,account,account
+T0354,the card payment failed but money left,billing,billing
+T0355,Urgent: I cannot reset my password Please help asap.,billing,account
+T0356,Urgent: merge my two accounts,account,account
+T0357,delivery is a week late This is the second time I ask.,shipping,shipping
+T0358,Urgent: please change the email on my account Thanks.,account,account
+T0359,"Hi team, update the name on my profile please change the email on my account Please help asap.",account,account
+T0360,"Hi team, I was charged twice this month the card payment failed but money left",billing,billing
+T0361,Quick question: how do I delete my account please change the email on my account This is the second time I ask.,account,account
+T0362,"Hi team, the courier left the parcel at the wrong address the courier left the parcel at the wrong address Order 4821.",shipping,shipping
+T0363,Urgent: merge my two accounts Thanks.,account,account
+T0364,Urgent: error 500 when uploading a file export button does nothing on safari Please help asap.,technical,technical
+T0365,"Hi team, two factor code never arrives",account,account
+T0366,"Hello, update the name on my profile merge my two accounts Order 4821.",account,account
+T0367,"Hi team, two factor code never arrives please change the email on my account Order 4821.",account,account
+T0368,why did the price go up on my bill i was charged twice this month Order 4821.,account,billing
+T0369,the card payment failed but money left vat is missing on the invoice,billing,billing
+T0370,Urgent: the card payment failed but money left,billing,billing
+T0371,please refund the duplicate charge update the name on my profile Please help asap.,billing,billing
+T0372,Urgent: two factor code never arrives update the name on my profile,account,account
+T0373,Urgent: I was charged twice this month my invoice shows the wrong amount the courier left the parcel at the wrong address,billing,billing
+T0374,Urgent: tracking number shows no updates tracking number shows no updates Thanks.,shipping,shipping
+T0375,VAT is missing on the invoice my invoice shows the wrong amount,billing,billing
+T0376,can I change the delivery address Order 4821.,shipping,shipping
+T0377,Quick question: merge my two accounts Thanks.,billing,account
+T0378,Urgent: tracking number shows no updates parcel stuck in customs Please help asap.,shipping,shipping
+T0379,the courier left the parcel at the wrong address tracking number shows no updates Please help asap.,shipping,shipping
+T0380,"Hi team, I cannot reset my password",account,account
+T0381,Quick question: the app crashes when I open settings This is the second time I ask.,technical,technical
+T0382,the courier left the parcel at the wrong address Thanks.,shipping,shipping
+T0383,page loads forever on the dashboard Order 4821.,technical,technical
+T0384,I was charged twice this month the app crashes when i open settings Thanks.,billing,billing
+T0385,tracking number shows no updates the courier left the parcel at the wrong address Please help asap.,shipping,shipping
+T0386,parcel stuck in customs parcel stuck in customs Thanks.,shipping,shipping
+T0387,"Hi team, I was charged twice this month",billing,billing
+T0388,"Hello, my username is locked after failed logins Please help asap.",account,account
+T0389,tracking number shows no updates This is the second time I ask.,shipping,shipping
+T0390,Quick question: error 500 when uploading a file Please help asap.,shipping,technical
+T0391,"Hi team, login link expired immediately login link expired immediately the api returns a timeout Please help asap.",account,account
+T0392,"Hello, please change the email on my account Please help asap.",account,account
+T0393,cancel the annual plan and refund need a receipt for the last payment Order 4821.,billing,billing
+T0394,"Hi team, the app crashes when I open settings page loads forever on the dashboard",technical,technical
+T0395,"Hi team, need a receipt for the last payment please refund the duplicate charge cancel the annual plan and refund",billing,billing
+T0396,my package has not arrived yet,shipping,shipping
+T0397,Quick question: login link expired immediately Thanks.,account,account
+T0398,"Hello, the API returns a timeout This is the second time I ask.",technical,technical
+T0399,Quick question: the courier left the parcel at the wrong address This is the second time I ask.,shipping,shipping
+T0400,Urgent: please refund the duplicate charge Order 4821.,billing,billing
+T0401,Urgent: delivery is a week late This is the second time I ask.,shipping,shipping
+T0402,I cannot reset my password update the name on my profile Please help asap.,account,account
+T0403,Urgent: parcel stuck in customs,shipping,shipping
+T0404,"Hi team, I was charged twice this month please refund the duplicate charge",billing,billing
+T0405,"Hello, tracking number shows no updates Order 4821.",shipping,shipping
+T0406,"Hello, parcel stuck in customs delivery is a week late",shipping,shipping
+T0407,my package has not arrived yet my package has not arrived yet,shipping,shipping
+T0408,export button does nothing on Safari This is the second time I ask.,technical,technical
+T0409,Quick question: I was charged twice this month please refund the duplicate charge,billing,billing
+T0410,"Hello, two factor code never arrives my username is locked after failed logins Order 4821.",account,account
+T0411,how do I delete my account,account,account
+T0412,can I change the delivery address,shipping,shipping
+T0413,page loads forever on the dashboard delivery is a week late Please help asap.,technical,technical
+T0414,"Hello, can I change the delivery address",shipping,shipping
+T0415,"Hi team, notifications are not showing up Please help asap.",technical,technical
+T0416,box arrived damaged and items broken,shipping,shipping
+T0417,Quick question: tracking number shows no updates parcel stuck in customs,shipping,shipping
+T0418,"Hello, parcel stuck in customs Order 4821.",shipping,shipping
+T0419,login link expired immediately please change the email on my account This is the second time I ask.,account,account
+T0420,"Hi team, need a receipt for the last payment cancel the annual plan and refund",account,billing
+T0421,box arrived damaged and items broken Thanks.,shipping,shipping
+T0422,"Hello, cancel the annual plan and refund",billing,billing
+T0423,how do I delete my account,account,account
+T0424,error 500 when uploading a file dark mode breaks the layout Order 4821.,technical,technical
+T0425,login link expired immediately Please help asap.,account,account
+T0426,Quick question: login link expired immediately This is the second time I ask.,account,account
+T0427,Quick question: merge my two accounts my username is locked after failed logins,billing,account
+T0428,"Hello, the app crashes when I open settings Please help asap.",technical,technical
+T0429,login link expired immediately This is the second time I ask.,account,account
+T0430,I was charged twice this month,billing,billing
+T0431,"Hi team, my package has not arrived yet my package has not arrived yet",shipping,shipping
+T0432,Urgent: dark mode breaks the layout This is the second time I ask.,technical,technical
+T0433,"Hi team, box arrived damaged and items broken",shipping,shipping
+T0434,"Hi team, need a receipt for the last payment",billing,billing
+T0435,"Hello, VAT is missing on the invoice Order 4821.",billing,billing
+T0436,my package has not arrived yet delivery is a week late Thanks.,shipping,shipping
+T0437,"Hi team, can I change the delivery address order shipped to the old address Thanks.",shipping,shipping
+T0438,"Hello, I cannot reset my password Order 4821.",account,account
+T0439,"Hi team, the API returns a timeout error 500 when uploading a file",technical,technical
+T0440,merge my two accounts,account,account
+T0441,"Hello, I cannot reset my password Thanks.",account,account
+T0442,my invoice shows the wrong amount This is the second time I ask.,billing,billing
+T0443,"Hi team, export button does nothing on Safari Thanks.",technical,technical
+T0444,"Hello, update the name on my profile Thanks.",account,account
+T0445,I was charged twice this month why did the price go up on my bill Order 4821.,billing,billing
+T0446,merge my two accounts This is the second time I ask.,account,account
+T0447,"Hello, order shipped to the old address",shipping,shipping
+T0448,Quick question: my username is locked after failed logins,account,account
+T0449,"Hello, tracking number shows no updates",shipping,shipping
+T0450,Quick question: tracking number shows no updates box arrived damaged and items broken Thanks.,shipping,shipping
+T0451,Quick question: cancel the annual plan and refund the card payment failed but money left Please help asap.,billing,billing
+T0452,parcel stuck in customs i cannot reset my password Order 4821.,shipping,shipping
+T0453,parcel stuck in customs box arrived damaged and items broken Thanks.,shipping,shipping
+T0454,"Hi team, page loads forever on the dashboard Please help asap.",technical,technical
+T0455,error 500 when uploading a file Please help asap.,technical,technical
+T0456,Quick question: merge my two accounts This is the second time I ask.,account,account
+T0457,"Hello, two factor code never arrives merge my two accounts",account,account
+T0458,"Hi team, why did the price go up on my bill Please help asap.",billing,billing
+T0459,"Hi team, login link expired immediately page loads forever on the dashboard Order 4821.",account,account
+T0460,"Hi team, the API returns a timeout the app crashes when i open settings Thanks.",technical,technical
+T0461,I was charged twice this month order shipped to the old address Please help asap.,billing,billing
+T0462,my invoice shows the wrong amount Thanks.,billing,billing
+T0463,"Hello, update the name on my profile i cannot reset my password Thanks.",technical,account
+T0464,Urgent: box arrived damaged and items broken box arrived damaged and items broken Order 4821.,shipping,shipping
+T0465,Urgent: my username is locked after failed logins notifications are not showing up,account,account
+T0466,"Hi team, please refund the duplicate charge my invoice shows the wrong amount my invoice shows the wrong amount Order 4821.",billing,billing
+T0467,"Hello, the card payment failed but money left vat is missing on the invoice",billing,billing
+T0468,"Hi team, please change the email on my account two factor code never arrives Please help asap.",account,account
+T0469,delivery is a week late This is the second time I ask.,shipping,shipping
+T0470,Urgent: the app crashes when I open settings Thanks.,technical,technical
+T0471,can I change the delivery address This is the second time I ask.,shipping,shipping
+T0472,"Hello, tracking number shows no updates",shipping,shipping
+T0473,"Hi team, delivery is a week late parcel stuck in customs the api returns a timeout",shipping,shipping
+T0474,"Hello, error 500 when uploading a file",technical,technical
+T0475,Quick question: two factor code never arrives Order 4821.,account,account
+T0476,merge my two accounts Thanks.,account,account
+T0477,cancel the annual plan and refund Please help asap.,billing,billing
+T0478,"Hi team, can I change the delivery address sync stopped working after the update",shipping,shipping
+T0479,"Hello, I was charged twice this month please refund the duplicate charge",billing,billing
+T0480,Urgent: my username is locked after failed logins can i change the delivery address This is the second time I ask.,account,account
+T0481,"Hello, the card payment failed but money left my invoice shows the wrong amount",billing,billing
+T0482,Quick question: cancel the annual plan and refund delivery is a week late Please help asap.,billing,billing
+T0483,delivery is a week late,shipping,shipping
+T0484,"Hi team, two factor code never arrives update the name on my profile This is the second time I ask.",account,account
+T0485,cancel the annual plan and refund why did the price go up on my bill box arrived damaged and items broken This is the second time I ask.,technical,billing
+T0486,I was charged twice this month This is the second time I ask.,billing,billing
+T0487,"Hi team, the card payment failed but money left Order 4821.",billing,billing
+T0488,"Hi team, why did the price go up on my bill This is the second time I ask.",billing,billing
+T0489,Urgent: login link expired immediately Please help asap.,account,account
+T0490,Quick question: notifications are not showing up,technical,technical
+T0491,order shipped to the old address my package has not arrived yet This is the second time I ask.,shipping,shipping
+T0492,"Hello, my invoice shows the wrong amount Thanks.",billing,billing
+T0493,box arrived damaged and items broken order shipped to the old address Order 4821.,technical,shipping
+T0494,box arrived damaged and items broken Please help asap.,shipping,shipping
+T0495,box arrived damaged and items broken,shipping,shipping
+T0496,"Hello, update the name on my profile update the name on my profile",account,account
+T0497,Urgent: two factor code never arrives,account,account
+T0498,"Hello, page loads forever on the dashboard Thanks.",technical,technical
+T0499,Urgent: why did the price go up on my bill,billing,billing
+T0500,how do I delete my account merge my two accounts This is the second time I ask.,account,account
+T0501,"Hello, box arrived damaged and items broken my package has not arrived yet",shipping,shipping
+T0502,box arrived damaged and items broken Please help asap.,shipping,shipping
+T0503,Quick question: please refund the duplicate charge Order 4821.,technical,billing
+T0504,Urgent: update the name on my profile,account,account
+T0505,"Hello, VAT is missing on the invoice my invoice shows the wrong amount Thanks.",billing,billing
+T0506,box arrived damaged and items broken the courier left the parcel at the wrong address Please help asap.,account,shipping
+T0507,"Hello, update the name on my profile",account,account
+T0508,"Hello, order shipped to the old address box arrived damaged and items broken Please help asap.",shipping,shipping
+T0509,"Hello, I cannot reset my password two factor code never arrives Order 4821.",account,account
+T0510,Urgent: the courier left the parcel at the wrong address my package has not arrived yet,shipping,shipping
+T0511,cancel the annual plan and refund This is the second time I ask.,billing,billing
+T0512,Urgent: parcel stuck in customs,shipping,shipping
+T0513,"Hello, sync stopped working after the update dark mode breaks the layout",technical,technical
+T0514,"Hi team, why did the price go up on my bill Please help asap.",billing,billing
+T0515,"Hi team, delivery is a week late need a receipt for the last payment",shipping,shipping
+T0516,Urgent: I cannot reset my password my username is locked after failed logins,account,account
+T0517,"Hi team, I cannot reset my password my username is locked after failed logins This is the second time I ask.",account,account
+T0518,Urgent: please refund the duplicate charge the card payment failed but money left,billing,billing
+T0519,Urgent: the API returns a timeout the app crashes when i open settings Please help asap.,technical,technical
+T0520,Urgent: delivery is a week late cancel the annual plan and refund This is the second time I ask.,shipping,shipping
+T0521,Urgent: page loads forever on the dashboard,technical,technical
+T0522,Urgent: why did the price go up on my bill i was charged twice this month,billing,billing
+T0523,Quick question: VAT is missing on the invoice Order 4821.,billing,billing
+T0524,need a receipt for the last payment,billing,billing
+T0525,"Hello, two factor code never arrives i cannot reset my password Please help asap.",account,account
+T0526,the app crashes when I open settings page loads forever on the dashboard Thanks.,technical,technical
+T0527,Urgent: the API returns a timeout the api returns a timeout cancel the annual plan and refund,technical,technical
+T0528,Urgent: need a receipt for the last payment This is the second time I ask.,billing,billing
+T0529,Urgent: need a receipt for the last payment This is the second time I ask.,billing,billing
+T0530,update the name on my profile,account,account
+T0531,Quick question: the API returns a timeout the app crashes when i open settings Thanks.,technical,technical
+T0532,"Hi team, please refund the duplicate charge why did the price go up on my bill Order 4821.",shipping,billing
+T0533,Urgent: VAT is missing on the invoice Order 4821.,billing,billing
+T0534,Urgent: I was charged twice this month vat is missing on the invoice Please help asap.,billing,billing
+T0535,Urgent: need a receipt for the last payment This is the second time I ask.,billing,billing
+T0536,"Hello, update the name on my profile please change the email on my account",shipping,account
+T0537,Urgent: box arrived damaged and items broken my package has not arrived yet Please help asap.,shipping,shipping
+T0538,Urgent: please refund the duplicate charge Thanks.,billing,billing
+T0539,Quick question: tracking number shows no updates,shipping,shipping
+T0540,"Hi team, my invoice shows the wrong amount",billing,billing
+T0541,"Hi team, delivery is a week late export button does nothing on safari This is the second time I ask.",shipping,shipping
+T0542,"Hi team, I cannot reset my password my username is locked after failed logins This is the second time I ask.",account,account
+T0543,Urgent: please change the email on my account Thanks.,account,account
+T0544,Quick question: please change the email on my account This is the second time I ask.,account,account
+T0545,why did the price go up on my bill why did the price go up on my bill Order 4821.,billing,billing
+T0546,Quick question: please change the email on my account my username is locked after failed logins login link expired immediately,account,account
+T0547,"Hi team, how do I delete my account my username is locked after failed logins error 500 when uploading a file Thanks.",account,account
+T0548,Urgent: the courier left the parcel at the wrong address Please help asap.,shipping,shipping
+T0549,Urgent: how do I delete my account i cannot reset my password,account,account
+T0550,"Hello, the app crashes when I open settings",technical,technical
+T0551,Quick question: delivery is a week late This is the second time I ask.,shipping,shipping
+T0552,my invoice shows the wrong amount the card payment failed but money left Order 4821.,billing,billing
+T0553,"Hello, parcel stuck in customs",shipping,shipping
+T0554,"Hello, the API returns a timeout export button does nothing on safari Order 4821.",technical,technical
+T0555,two factor code never arrives the card payment failed but money left,account,account
+T0556,dark mode breaks the layout This is the second time I ask.,technical,technical
+T0557,Urgent: login link expired immediately two factor code never arrives can i change the delivery address Please help asap.,account,account
+T0558,Quick question: error 500 when uploading a file Order 4821.,technical,technical
+T0559,the courier left the parcel at the wrong address can i change the delivery address the card payment failed but money left Thanks.,shipping,shipping
+T0560,"Hello, please refund the duplicate charge This is the second time I ask.",billing,billing
+T0561,"Hello, delivery is a week late",shipping,shipping
+T0562,Urgent: why did the price go up on my bill need a receipt for the last payment Order 4821.,billing,billing
+T0563,Quick question: can I change the delivery address Please help asap.,shipping,shipping
+T0564,dark mode breaks the layout Please help asap.,technical,technical
+T0565,"Hello, I was charged twice this month why did the price go up on my bill Thanks.",billing,billing
+T0566,Quick question: the courier left the parcel at the wrong address sync stopped working after the update Order 4821.,billing,shipping
+T0567,Quick question: my package has not arrived yet tracking number shows no updates Please help asap.,shipping,shipping
+T0568,the courier left the parcel at the wrong address,shipping,shipping
+T0569,how do I delete my account,account,account
+T0570,Quick question: page loads forever on the dashboard dark mode breaks the layout,technical,technical
+T0571,Urgent: why did the price go up on my bill why did the price go up on my bill Thanks.,billing,billing
+T0572,Quick question: my package has not arrived yet the courier left the parcel at the wrong address,shipping,shipping
+T0573,Quick question: the card payment failed but money left,billing,billing
+T0574,"Hello, update the name on my profile merge my two accounts",account,account
+T0575,"Hello, VAT is missing on the invoice please refund the duplicate charge Order 4821.",billing,billing
+T0576,"Hi team, tracking number shows no updates can i change the delivery address Order 4821.",shipping,shipping
+T0577,"Hi team, tracking number shows no updates",shipping,shipping
+T0578,box arrived damaged and items broken please change the email on my account Order 4821.,shipping,shipping
+T0579,Quick question: my username is locked after failed logins Order 4821.,account,account
+T0580,the API returns a timeout dark mode breaks the layout Please help asap.,technical,technical
+T0581,"Hi team, merge my two accounts Please help asap.",account,account
+T0582,"Hello, update the name on my profile",shipping,account
+T0583,tracking number shows no updates Please help asap.,shipping,shipping
+T0584,Quick question: the app crashes when I open settings sync stopped working after the update Order 4821.,technical,technical
+T0585,export button does nothing on Safari error 500 when uploading a file Thanks.,technical,technical
+T0586,"Hi team, order shipped to the old address Please help asap.",shipping,shipping
+T0587,Urgent: login link expired immediately,technical,account
+T0588,tracking number shows no updates,shipping,shipping
+T0589,"Hi team, please refund the duplicate charge sync stopped working after the update",billing,billing
+T0590,update the name on my profile This is the second time I ask.,account,account
+T0591,Urgent: parcel stuck in customs delivery is a week late the app crashes when i open settings,shipping,shipping
+T0592,how do I delete my account Thanks.,billing,account
+T0593,Urgent: the courier left the parcel at the wrong address This is the second time I ask.,shipping,shipping
+T0594,Urgent: my username is locked after failed logins login link expired immediately Order 4821.,technical,account
+T0595,"Hi team, my package has not arrived yet login link expired immediately This is the second time I ask.",shipping,shipping
+T0596,"Hello, login link expired immediately please change the email on my account",account,account
+T0597,Urgent: need a receipt for the last payment i was charged twice this month the app crashes when i open settings,billing,billing
+T0598,parcel stuck in customs Thanks.,shipping,shipping
+T0599,Quick question: I was charged twice this month This is the second time I ask.,billing,billing
+T0600,"Hello, order shipped to the old address parcel stuck in customs Order 4821.",shipping,shipping
