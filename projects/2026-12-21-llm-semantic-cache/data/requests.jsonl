@@ -1,0 +1,48 @@
+{"t": 0, "prompt": "How do I reset my password?", "intent": "reset_password"}
+{"t": 10, "prompt": "What are your opening hours?", "intent": "opening_hours"}
+{"t": 20, "prompt": "how do i reset my password", "intent": "reset_password"}
+{"t": 30, "prompt": "How can I reset the password for my account?", "intent": "reset_password"}
+{"t": 40, "prompt": "Where is order 1234?", "intent": "track_order_1234"}
+{"t": 50, "prompt": "When do you open?", "intent": "opening_hours"}
+{"t": 60, "prompt": "Where is order 5678?", "intent": "track_order_5678"}
+{"t": 70, "prompt": "Cancel my subscription", "intent": "cancel_subscription"}
+{"t": 80, "prompt": "I want to cancel my subscription please", "intent": "cancel_subscription"}
+{"t": 90, "prompt": "How do I reset my pasword", "intent": "reset_password"}
+{"t": 100, "prompt": "Do not cancel my subscription", "intent": "keep_subscription"}
+{"t": 110, "prompt": "where is my order 1234", "intent": "track_order_1234"}
+{"t": 120, "prompt": "How do I change my email address?", "intent": "change_email"}
+{"t": 130, "prompt": "Change the email address on my account", "intent": "change_email"}
+{"t": 140, "prompt": "How do I reset my router?", "intent": "reset_router"}
+{"t": 150, "prompt": "What are the opening hours on Sunday?", "intent": "opening_hours_sunday"}
+{"t": 160, "prompt": "Refund order 1234", "intent": "refund_order_1234"}
+{"t": 170, "prompt": "Please refund order 1234", "intent": "refund_order_1234"}
+{"t": 180, "prompt": "Refund order 9012", "intent": "refund_order_9012"}
+{"t": 190, "prompt": "Is shipping free?", "intent": "shipping_cost"}
+{"t": 200, "prompt": "Is shipping free for orders over 50 dollars?", "intent": "shipping_threshold_50"}
+{"t": 210, "prompt": "Is shipping free for orders over 100 dollars?", "intent": "shipping_threshold_100"}
+{"t": 220, "prompt": "Translate \"good morning\" to French", "intent": "translate_good_morning"}
+{"t": 230, "prompt": "Translate \"good night\" to French", "intent": "translate_good_night"}
+{"t": 240, "prompt": "translate 'good morning' to french", "intent": "translate_good_morning"}
+{"t": 250, "prompt": "How do I reset my password?", "intent": "reset_password"}
+{"t": 260, "prompt": "I forgot my password, how do I reset it?", "intent": "reset_password"}
+{"t": 270, "prompt": "Cancel my subscription", "intent": "cancel_subscription"}
+{"t": 280, "prompt": "What payment methods do you accept?", "intent": "payment_methods"}
+{"t": 290, "prompt": "Which payment methods are accepted?", "intent": "payment_methods"}
+{"t": 300, "prompt": "Do you accept PayPal?", "intent": "payment_paypal"}
+{"t": 310, "prompt": "Can I pay with PayPal?", "intent": "payment_paypal"}
+{"t": 320, "prompt": "How do I delete my account?", "intent": "delete_account"}
+{"t": 330, "prompt": "How do I deactivate my account?", "intent": "deactivate_account"}
+{"t": 340, "prompt": "Delete my account", "intent": "delete_account"}
+{"t": 350, "prompt": "Where is order 5678", "intent": "track_order_5678"}
+{"t": 360, "prompt": "How do I change my email address", "intent": "change_email"}
+{"t": 370, "prompt": "What are your opening hours?", "intent": "opening_hours"}
+{"t": 380, "prompt": "What are your opening hours on Sunday", "intent": "opening_hours_sunday"}
+{"t": 390, "prompt": "How do I reset my router", "intent": "reset_router"}
+{"t": 400, "prompt": "Is shipping free", "intent": "shipping_cost"}
+{"t": 410, "prompt": "I don't want to cancel my subscription", "intent": "keep_subscription"}
+{"t": 420, "prompt": "How do I update my billing address?", "intent": "change_billing_address"}
+{"t": 430, "prompt": "How do I update my shipping address?", "intent": "change_shipping_address"}
+{"t": 440, "prompt": "Update my billing address", "intent": "change_billing_address"}
+{"t": 450, "prompt": "What payment methods do you accept", "intent": "payment_methods"}
+{"t": 460, "prompt": "How do I reset my password?", "intent": "reset_password", "namespace": "support-v2"}
+{"t": 470, "prompt": "how do i reset my password", "intent": "reset_password", "namespace": "support-v2"}
