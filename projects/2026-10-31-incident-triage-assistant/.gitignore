@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# The repo root ignores *.log; keep the sample input.
+!samples/*.log
