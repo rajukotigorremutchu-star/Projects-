@@ -15,6 +15,7 @@ Daily portfolio projects across data engineering, software engineering, and AI/M
 | 2026-11-03 | [Feature Flag Service (FastAPI, sticky rollouts, A/B splits)](projects/2026-11-03-feature-flag-service/) | Software engineering |
 | 2026-11-04 | [Demand Forecast Benchmark (leakage-safe time-series ML, scikit-learn)](projects/2026-11-04-demand-forecast-benchmark/) | Machine learning |
 | 2026-11-05 | [Incremental Clickstream Sessionizer (DuckDB, late data, Parquet)](projects/2026-11-05-clickstream-sessionizer/) | Data engineering |
+| 2026-11-06 | [Rate Limiter Middleware (FastAPI, 4 algorithms, trace simulator)](projects/2026-11-06-rate-limiter-middleware/) | Software engineering |
 | 2026-11-07 | [Runbook Q&A Assistant (RAG, citations, abstention, offline mode)](projects/2026-11-07-runbook-qa-assistant/) | AI applications |
 | 2026-11-08 | [Logwatch: log anomaly triage (DuckDB + IsolationForest + FastAPI)](projects/2026-11-08-logwatch-anomaly-triage/) | Data + software + ML |
 | 2026-11-09 | [tablediff — checksum-bisection table reconciler (DuckDB)](projects/2026-11-09-tablediff-reconciler/) | Data engineering |
