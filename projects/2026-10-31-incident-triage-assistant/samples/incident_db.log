@@ -1,0 +1,20 @@
+2026-10-30T14:00:00Z INFO [orders-api] service started on port 8080
+2026-10-30T14:00:05Z INFO [checkout] GET /health 200 in 2ms
+2026-10-30T14:00:10Z DEBUG [orders-api] pool stats active=18 idle=2
+2026-10-30T14:01:00Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=6513270e-269e-4d37-b2a7-4de452e6b438
+2026-10-30T14:01:17Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=d23f0824-128b-4f33-8c5c-7fd0a6a3a450
+2026-10-30T14:01:34Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=9531985d-5d9d-49f8-9818-e811892f902b
+2026-10-30T14:02:51Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=36f675cc-81e7-4ef5-a8e2-5d940ed90475
+2026-10-30T14:02:30Z WARN [orders-api] retrying query attempt 2 for 10.0.3.14:5432
+2026-10-30T14:02:08Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=6b0d549b-6f03-475a-9600-a35a099950d8
+2026-10-30T14:02:25Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=8d116ece-1738-47d9-bd9c-172411e20b8f
+2026-10-30T14:03:42Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=90c192cf-d3ac-44af-8f21-ddb66cad4a26
+2026-10-30T14:03:59Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=a170b338-3926-4059-b28c-105d1fb17c23
+2026-10-30T14:03:16Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=0fd630f1-f29d-4da9-953f-48f1a09f76b5
+2026-10-30T14:04:10Z WARN [orders-api] retrying query attempt 3 for 10.0.3.14:5432
+2026-10-30T14:04:33Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=0cb1e29c-658c-4a14-95e6-0af593bd04cf
+2026-10-30T14:04:50Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=8e81973e-0bec-47b0-b898-d190f9ebdacc
+2026-10-30T14:04:07Z ERROR [orders-api] timeout acquiring connection from pool after 30000ms (pool size 20) request=6b4cb242-4a23-4596-a217-beaddbc496cb
+2026-10-30T14:05:00Z INFO [checkout] GET /cart 200 in 41ms
+2026-10-30T14:05:20Z CRITICAL [checkout] write failed: no space left on device /var/lib/checkout/tmp/session.db
+2026-10-30T14:05:25Z INFO [orders-api] pool stats active=20 idle=0
