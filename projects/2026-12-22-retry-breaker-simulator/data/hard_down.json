@@ -1,0 +1,96 @@
+{
+  "description": "Same client mix, but the dependency is hard down for 20 s: every call fails fast with an error (connection refused), then it comes back.",
+  "duration": 80,
+  "rate": 60,
+  "seed": 7,
+  "backend": {
+    "capacity": 80,
+    "timeout": 1.0,
+    "outage_end": 40,
+    "phases": [
+      {
+        "start": 0,
+        "end": 20,
+        "fail": 0.01,
+        "latency": 0.05
+      },
+      {
+        "start": 20,
+        "end": 40,
+        "fail": 1.0,
+        "latency": 0.01,
+        "mode": "error"
+      },
+      {
+        "start": 40,
+        "end": 80,
+        "fail": 0.01,
+        "latency": 0.05
+      }
+    ]
+  },
+  "breaker": {
+    "window": 20,
+    "min_calls": 10,
+    "failure_threshold": 0.5,
+    "open_seconds": 2.0,
+    "half_open_probes": 3
+  },
+  "policies": [
+    {
+      "name": "no-retry",
+      "max_attempts": 1
+    },
+    {
+      "name": "immediate-x4",
+      "max_attempts": 4,
+      "backoff": "none"
+    },
+    {
+      "name": "exponential-x4",
+      "max_attempts": 4,
+      "backoff": "exponential",
+      "base": 0.2,
+      "cap": 2.0
+    },
+    {
+      "name": "full-jitter-x4",
+      "max_attempts": 4,
+      "backoff": "full_jitter",
+      "base": 0.2,
+      "cap": 2.0
+    },
+    {
+      "name": "decorrelated-x4",
+      "max_attempts": 4,
+      "backoff": "decorrelated_jitter",
+      "base": 0.2,
+      "cap": 2.0
+    },
+    {
+      "name": "jitter+budget10%",
+      "max_attempts": 4,
+      "backoff": "full_jitter",
+      "base": 0.2,
+      "cap": 2.0,
+      "budget_ratio": 0.1
+    },
+    {
+      "name": "jitter+breaker",
+      "max_attempts": 4,
+      "backoff": "full_jitter",
+      "base": 0.2,
+      "cap": 2.0,
+      "use_breaker": true
+    },
+    {
+      "name": "jitter+budget+breaker",
+      "max_attempts": 4,
+      "backoff": "full_jitter",
+      "base": 0.2,
+      "cap": 2.0,
+      "budget_ratio": 0.1,
+      "use_breaker": true
+    }
+  ]
+}

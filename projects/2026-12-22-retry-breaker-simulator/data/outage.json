@@ -1,0 +1,27 @@
+{
+  "description": "Checkout API called at ~60 req/s. 20 s healthy, 15 s of a dependency outage where 95% of calls hang until the 1 s client timeout, then a healthy tail. Capacity is 80 attempts/s.",
+  "duration": 90,
+  "rate": 60,
+  "seed": 7,
+  "backend": {
+    "capacity": 80,
+    "timeout": 1.0,
+    "outage_end": 35,
+    "phases": [
+      {"start": 0, "end": 20, "fail": 0.01, "latency": 0.05},
+      {"start": 20, "end": 35, "fail": 0.95, "latency": 0.05, "mode": "timeout"},
+      {"start": 35, "end": 90, "fail": 0.01, "latency": 0.05}
+    ]
+  },
+  "breaker": {"window": 20, "min_calls": 10, "failure_threshold": 0.5, "open_seconds": 2.0, "half_open_probes": 3},
+  "policies": [
+    {"name": "no-retry", "max_attempts": 1},
+    {"name": "immediate-x4", "max_attempts": 4, "backoff": "none"},
+    {"name": "exponential-x4", "max_attempts": 4, "backoff": "exponential", "base": 0.2, "cap": 2.0},
+    {"name": "full-jitter-x4", "max_attempts": 4, "backoff": "full_jitter", "base": 0.2, "cap": 2.0},
+    {"name": "decorrelated-x4", "max_attempts": 4, "backoff": "decorrelated_jitter", "base": 0.2, "cap": 2.0},
+    {"name": "jitter+budget10%", "max_attempts": 4, "backoff": "full_jitter", "base": 0.2, "cap": 2.0, "budget_ratio": 0.1},
+    {"name": "jitter+breaker", "max_attempts": 4, "backoff": "full_jitter", "base": 0.2, "cap": 2.0, "use_breaker": true},
+    {"name": "jitter+budget+breaker", "max_attempts": 4, "backoff": "full_jitter", "base": 0.2, "cap": 2.0, "budget_ratio": 0.1, "use_breaker": true}
+  ]
+}
