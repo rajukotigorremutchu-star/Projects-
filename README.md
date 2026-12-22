@@ -11,6 +11,7 @@ Daily portfolio projects across data engineering, software engineering, and AI/M
 | 2026-10-30 | [ratelimitkit (rate-limiting algorithms, SQLite store, ASGI middleware)](projects/2026-10-30-ratelimitkit/) | Software engineering |
 | 2026-10-31 | [Incident Triage Assistant (BM25 RAG over runbooks, mock + optional LLM)](projects/2026-10-31-incident-triage-assistant/) | AI applications |
 | 2026-11-01 | [Ticket Triage Service (ETL + scikit-learn + FastAPI)](projects/2026-11-01-ticket-triage-service/) | Data + software + ML |
+| 2026-11-02 | [Event Sessionization with Watermarks (late data, dedup, idempotent SQLite)](projects/2026-11-02-event-sessionization-watermarks/) | Data engineering |
 | 2026-11-03 | [Feature Flag Service (FastAPI, sticky rollouts, A/B splits)](projects/2026-11-03-feature-flag-service/) | Software engineering |
 | 2026-11-04 | [Demand Forecast Benchmark (leakage-safe time-series ML, scikit-learn)](projects/2026-11-04-demand-forecast-benchmark/) | Machine learning |
 | 2026-11-05 | [Incremental Clickstream Sessionizer (DuckDB, late data, Parquet)](projects/2026-11-05-clickstream-sessionizer/) | Data engineering |
