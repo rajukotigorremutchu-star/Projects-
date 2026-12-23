@@ -2,8 +2,8 @@
 
 The load log is a CSV with columns ``table,partition,loaded_at,row_count``:
 one row per successful load of a partition. A partition loaded more than once
-(a rerun or backfill) counts as loaded at its *last* load, with that load's
-row count, and the number of reloads is reported.
+(a rerun or backfill) takes its row count from the *last* load, is judged for
+lateness by its *first* load, and the number of reloads is reported.
 
 Checks, per table:
 
@@ -153,7 +153,10 @@ def check_table(spec: TableSpec, parts: dict[str, list[Load]], as_of: datetime) 
         load = final[p]
         if load.row_count == 0:
             res.findings.append(Finding(spec.name, "empty", ERROR, p, "latest load wrote 0 rows"))
-        overrun = load.loaded_at - spec.deadline(p)
+        # Lateness uses the first load: a later rerun or backfill does not make
+        # a partition that arrived on time late.
+        first = min(ld.loaded_at for ld in seen[p])
+        overrun = first - spec.deadline(p)
         if overrun > timedelta(0):
             res.findings.append(Finding(
                 spec.name, "late", WARN, p, f"arrived {_hours(overrun)} after its deadline",
