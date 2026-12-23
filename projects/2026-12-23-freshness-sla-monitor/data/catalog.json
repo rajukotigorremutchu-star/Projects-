@@ -1,0 +1,16 @@
+{
+  "tables": [
+    {"name": "raw_orders", "cadence": "hourly", "sla_hours": 1, "since": "2026-12-16T00",
+     "volume": {"window": 24, "min_history": 12, "threshold": 4.0}},
+    {"name": "raw_payments", "cadence": "hourly", "sla_hours": 1, "since": "2026-12-16T00",
+     "volume": {"window": 24, "min_history": 12, "threshold": 4.0}},
+    {"name": "fx_rates", "cadence": "daily", "sla_hours": 6, "since": "2026-12-09"},
+    {"name": "dim_customers", "cadence": "daily", "sla_hours": 4, "since": "2026-12-09"},
+    {"name": "stg_orders", "cadence": "daily", "sla_hours": 3, "since": "2026-12-16",
+     "upstream": ["raw_orders"]},
+    {"name": "fct_revenue", "cadence": "daily", "sla_hours": 6, "since": "2026-12-16",
+     "upstream": ["stg_orders", "raw_payments", "fx_rates"]},
+    {"name": "rpt_daily_kpis", "cadence": "daily", "sla_hours": 8, "since": "2026-12-16",
+     "upstream": ["fct_revenue", "dim_customers"]}
+  ]
+}
