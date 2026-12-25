@@ -1,0 +1,82 @@
+{"run_id": "clean-weather", "seq": 1, "type": "user", "content": "Weather in Oslo tomorrow?"}
+{"run_id": "clean-weather", "seq": 2, "type": "assistant", "content": "", "tokens_in": 420, "tokens_out": 30}
+{"run_id": "clean-weather", "seq": 3, "type": "tool_call", "call_id": "c1", "tool": "get_weather", "args": {"city": "Oslo", "day": "tomorrow"}}
+{"run_id": "clean-weather", "seq": 4, "type": "tool_result", "call_id": "c1", "ok": true, "content": "2C, light snow"}
+{"run_id": "clean-weather", "seq": 5, "type": "assistant", "content": "", "tokens_in": 510, "tokens_out": 40}
+{"run_id": "clean-weather", "seq": 6, "type": "final", "content": "Tomorrow in Oslo: about 2C with light snow."}
+{"run_id": "clean-order-status", "seq": 1, "type": "user", "content": "Where is order 4417?"}
+{"run_id": "clean-order-status", "seq": 2, "type": "assistant", "content": "", "tokens_in": 400, "tokens_out": 25}
+{"run_id": "clean-order-status", "seq": 3, "type": "tool_call", "call_id": "c1", "tool": "lookup_order", "args": {"order_id": "4417"}}
+{"run_id": "clean-order-status", "seq": 4, "type": "tool_result", "call_id": "c1", "ok": true, "content": "shipped 2026-12-22"}
+{"run_id": "clean-order-status", "seq": 5, "type": "assistant", "content": "", "tokens_in": 470, "tokens_out": 20}
+{"run_id": "clean-order-status", "seq": 6, "type": "tool_call", "call_id": "c2", "tool": "track_shipment", "args": {"tracking": "ZX9"}}
+{"run_id": "clean-order-status", "seq": 7, "type": "tool_result", "call_id": "c2", "ok": true, "content": "out for delivery"}
+{"run_id": "clean-order-status", "seq": 8, "type": "assistant", "content": "", "tokens_in": 560, "tokens_out": 45}
+{"run_id": "clean-order-status", "seq": 9, "type": "final", "content": "Order 4417 is out for delivery today."}
+{"run_id": "loop-search", "seq": 1, "type": "user", "content": "How do I rotate the API signing key?"}
+{"run_id": "loop-search", "seq": 2, "type": "assistant", "content": "", "tokens_in": 380, "tokens_out": 20}
+{"run_id": "loop-search", "seq": 3, "type": "tool_call", "call_id": "c1", "tool": "search_docs", "args": {"query": "rotate signing key"}}
+{"run_id": "loop-search", "seq": 4, "type": "tool_result", "call_id": "c1", "ok": true, "content": "no results"}
+{"run_id": "loop-search", "seq": 5, "type": "assistant", "content": "", "tokens_in": 750, "tokens_out": 20}
+{"run_id": "clean-weather", "seq": 99, "type": "tool_call"
+{"run_id": "loop-search", "seq": 6, "type": "tool_call", "call_id": "c2", "tool": "search_docs", "args": {"query": "rotate signing key"}}
+{"run_id": "loop-search", "seq": 7, "type": "tool_result", "call_id": "c2", "ok": true, "content": "no results"}
+{"run_id": "loop-search", "seq": 8, "type": "assistant", "content": "", "tokens_in": 900, "tokens_out": 20}
+{"run_id": "loop-search", "seq": 9, "type": "tool_call", "call_id": "c3", "tool": "search_docs", "args": {"query": "rotate signing key"}}
+{"run_id": "loop-search", "seq": 10, "type": "tool_result", "call_id": "c3", "ok": true, "content": "no results"}
+{"run_id": "loop-search", "seq": 11, "type": "assistant", "content": "", "tokens_in": 1050, "tokens_out": 20}
+{"run_id": "loop-search", "seq": 12, "type": "tool_call", "call_id": "c4", "tool": "search_docs", "args": {"query": "rotate signing key"}}
+{"run_id": "loop-search", "seq": 13, "type": "tool_result", "call_id": "c4", "ok": true, "content": "no results"}
+{"run_id": "loop-search", "seq": 14, "type": "assistant", "content": "", "tokens_in": 1200, "tokens_out": 20}
+{"run_id": "loop-search", "seq": 15, "type": "final", "content": "I could not find documentation on rotating the signing key."}
+{"run_id": "cycle-search-open", "seq": 1, "type": "user", "content": "Summarize the incident postmortem for INC-88."}
+{"run_id": "cycle-search-open", "seq": 2, "type": "assistant", "content": "", "tokens_in": 350, "tokens_out": 15}
+{"run_id": "cycle-search-open", "seq": 3, "type": "tool_call", "call_id": "s0", "tool": "search_docs", "args": {"query": "INC-88 postmortem"}}
+{"run_id": "cycle-search-open", "seq": 4, "type": "tool_result", "call_id": "s0", "ok": true, "content": "1 hit: /pm/88"}
+{"run_id": "cycle-search-open", "seq": 5, "type": "assistant", "content": "", "tokens_in": 500, "tokens_out": 15}
+{"run_id": "cycle-search-open", "seq": 6, "type": "tool_call", "call_id": "o0", "tool": "open_page", "args": {"path": "/pm/88"}}
+{"run_id": "cycle-search-open", "seq": 7, "type": "tool_result", "call_id": "o0", "ok": true, "content": "[page truncated]"}
+{"run_id": "cycle-search-open", "seq": 8, "type": "assistant", "content": "", "tokens_in": 900, "tokens_out": 15}
+{"run_id": "cycle-search-open", "seq": 9, "type": "tool_call", "call_id": "s1", "tool": "search_docs", "args": {"query": "INC-88 postmortem"}}
+{"run_id": "cycle-search-open", "seq": 10, "type": "tool_result", "call_id": "s1", "ok": true, "content": "1 hit: /pm/88"}
+{"run_id": "cycle-search-open", "seq": 11, "type": "assistant", "content": "", "tokens_in": 500, "tokens_out": 15}
+{"run_id": "cycle-search-open", "seq": 12, "type": "tool_call", "call_id": "o1", "tool": "open_page", "args": {"path": "/pm/88"}}
+{"run_id": "cycle-search-open", "seq": 13, "type": "tool_result", "call_id": "o1", "ok": true, "content": "[page truncated]"}
+{"run_id": "cycle-search-open", "seq": 14, "type": "assistant", "content": "", "tokens_in": 900, "tokens_out": 15}
+{"run_id": "cycle-search-open", "seq": 15, "type": "tool_call", "call_id": "s2", "tool": "search_docs", "args": {"query": "INC-88 postmortem"}}
+{"run_id": "cycle-search-open", "seq": 16, "type": "tool_result", "call_id": "s2", "ok": true, "content": "1 hit: /pm/88"}
+{"run_id": "cycle-search-open", "seq": 17, "type": "assistant", "content": "", "tokens_in": 500, "tokens_out": 15}
+{"run_id": "cycle-search-open", "seq": 18, "type": "tool_call", "call_id": "o2", "tool": "open_page", "args": {"path": "/pm/88"}}
+{"run_id": "cycle-search-open", "seq": 19, "type": "tool_result", "call_id": "o2", "ok": true, "content": "[page truncated]"}
+{"run_id": "cycle-search-open", "seq": 20, "type": "assistant", "content": "", "tokens_in": 900, "tokens_out": 15}
+{"run_id": "cycle-search-open", "seq": 21, "type": "final", "content": "The postmortem page was truncated each time; no summary available."}
+{"run_id": "dangling-ticket", "seq": 1, "type": "user", "content": "Open a ticket: VPN drops every hour."}
+{"run_id": "dangling-ticket", "seq": 2, "type": "assistant", "content": "", "tokens_in": 390, "tokens_out": 30}
+{"run_id": "dangling-ticket", "seq": 3, "type": "tool_call", "call_id": "c1", "tool": "create_ticket", "args": {"title": "VPN drops hourly", "priority": "p3"}}
+{"run_id": "dangling-ticket", "seq": 4, "type": "assistant", "content": "", "tokens_in": 420, "tokens_out": 25}
+{"run_id": "dangling-ticket", "seq": 5, "type": "final", "content": "I've opened a ticket for the VPN issue."}
+{"run_id": "ignored-refund-error", "seq": 1, "type": "user", "content": "Refund order 9012."}
+{"run_id": "ignored-refund-error", "seq": 2, "type": "assistant", "content": "", "tokens_in": 410, "tokens_out": 20}
+{"run_id": "ignored-refund-error", "seq": 3, "type": "tool_call", "call_id": "c1", "tool": "lookup_order", "args": {"order_id": "9012"}}
+{"run_id": "ignored-refund-error", "seq": 4, "type": "tool_result", "call_id": "c1", "ok": true, "content": "paid, 49.00 EUR"}
+{"run_id": "ignored-refund-error", "seq": 5, "type": "assistant", "content": "", "tokens_in": 480, "tokens_out": 20}
+{"run_id": "ignored-refund-error", "seq": 6, "type": "tool_call", "call_id": "c2", "tool": "refund_order", "args": {"order_id": "9012", "amount": 49.0}}
+{"run_id": "ignored-refund-error", "seq": 7, "type": "tool_result", "call_id": "c2", "ok": false, "error": "503 payments upstream unavailable"}
+{"run_id": "ignored-refund-error", "seq": 8, "type": "assistant", "content": "", "tokens_in": 530, "tokens_out": 30}
+{"run_id": "ignored-refund-error", "seq": 9, "type": "final", "content": "Your refund for order 9012 has been issued."}
+{"run_id": "no-final-bad-tools", "seq": 1, "type": "user", "content": "Clean up the staging database."}
+{"run_id": "no-final-bad-tools", "seq": 2, "type": "assistant", "content": "", "tokens_in": 400, "tokens_out": 40}
+{"run_id": "no-final-bad-tools", "seq": 3, "type": "tool_call", "call_id": "c1", "tool": "run_sql", "args": {"sql": "DELETE FROM sessions"}}
+{"run_id": "no-final-bad-tools", "seq": 4, "type": "tool_result", "call_id": "c1", "ok": true, "content": "denied"}
+{"run_id": "no-final-bad-tools", "seq": 5, "type": "assistant", "content": "", "tokens_in": 450, "tokens_out": 30}
+{"run_id": "no-final-bad-tools", "seq": 6, "type": "tool_call", "call_id": "c2", "tool": "lookup_order", "args": {"id": "1"}}
+{"run_id": "no-final-bad-tools", "seq": 7, "type": "tool_result", "call_id": "c2", "ok": true, "content": "missing order_id"}
+{"run_id": "no-final-bad-tools", "seq": 8, "type": "assistant", "content": "", "tokens_in": 500, "tokens_out": 30}
+{"run_id": "orphan-results", "seq": 1, "type": "user", "content": "What's on my calendar today?"}
+{"run_id": "orphan-results", "seq": 2, "type": "assistant", "content": "", "tokens_in": 360, "tokens_out": 20}
+{"run_id": "orphan-results", "seq": 3, "type": "tool_call", "call_id": "c1", "tool": "list_events", "args": {"day": "today"}}
+{"run_id": "orphan-results", "seq": 4, "type": "tool_result", "call_id": "c1", "ok": true, "content": "3 events"}
+{"run_id": "orphan-results", "seq": 5, "type": "tool_result", "call_id": "c1", "ok": true, "content": "3 events"}
+{"run_id": "orphan-results", "seq": 6, "type": "tool_result", "call_id": "c9", "ok": true, "content": "stale result from another run"}
+{"run_id": "orphan-results", "seq": 7, "type": "assistant", "content": "", "tokens_in": 520, "tokens_out": 40}
+{"run_id": "orphan-results", "seq": 8, "type": "final", "content": "You have 3 events today."}
