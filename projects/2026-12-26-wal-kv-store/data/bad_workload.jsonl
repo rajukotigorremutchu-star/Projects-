@@ -1,0 +1,2 @@
+{"op": "put", "key": "a", "value": "1"}
+{"op": "rename", "key": "a", "to": "b"}
