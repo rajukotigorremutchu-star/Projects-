@@ -1,0 +1,84 @@
+{
+  "tools": [
+    {
+      "name": "get_weather",
+      "required": [
+        "city"
+      ],
+      "properties": [
+        "city",
+        "day",
+        "units"
+      ]
+    },
+    {
+      "name": "lookup_order",
+      "required": [
+        "order_id"
+      ],
+      "properties": [
+        "order_id"
+      ]
+    },
+    {
+      "name": "track_shipment",
+      "required": [
+        "tracking"
+      ],
+      "properties": [
+        "tracking"
+      ]
+    },
+    {
+      "name": "search_docs",
+      "required": [
+        "query"
+      ],
+      "properties": [
+        "query",
+        "limit"
+      ]
+    },
+    {
+      "name": "open_page",
+      "required": [
+        "path"
+      ],
+      "properties": [
+        "path"
+      ]
+    },
+    {
+      "name": "create_ticket",
+      "required": [
+        "title"
+      ],
+      "properties": [
+        "title",
+        "priority",
+        "body"
+      ]
+    },
+    {
+      "name": "refund_order",
+      "required": [
+        "order_id",
+        "amount"
+      ],
+      "properties": [
+        "order_id",
+        "amount",
+        "reason"
+      ]
+    },
+    {
+      "name": "list_events",
+      "required": [
+        "day"
+      ],
+      "properties": [
+        "day"
+      ]
+    }
+  ]
+}
