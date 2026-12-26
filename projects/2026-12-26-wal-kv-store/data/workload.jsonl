@@ -1,0 +1,15 @@
+# Inventory service: 14 writes, including two multi-key batches and deletes.
+{"op": "put", "key": "sku:1001", "value": "widget|qty=40"}
+{"op": "put", "key": "sku:1002", "value": "gadget|qty=12"}
+{"op": "put", "key": "sku:1003", "value": "sprocket|qty=0"}
+{"op": "batch", "ops": [{"op": "put", "key": "sku:1001", "value": "widget|qty=35"}, {"op": "put", "key": "order:5001", "value": "sku:1001x5"}]}
+{"op": "put", "key": "sku:1004", "value": "gizmo|qty=7"}
+{"op": "del", "key": "sku:1003"}
+{"op": "put", "key": "user:ana", "value": "café-owner"}
+{"op": "batch", "ops": [{"op": "put", "key": "sku:1002", "value": "gadget|qty=10"}, {"op": "put", "key": "order:5002", "value": "sku:1002x2"}, {"op": "del", "key": "order:5001"}]}
+{"op": "put", "key": "sku:1005", "value": "doohickey|qty=3"}
+{"op": "put", "key": "config:reorder_level", "value": "5"}
+{"op": "del", "key": "sku:9999"}
+{"op": "put", "key": "sku:1004", "value": "gizmo|qty=6"}
+{"op": "put", "key": "note", "value": ""}
+{"op": "batch", "ops": [{"op": "put", "key": "sku:1005", "value": "doohickey|qty=1"}, {"op": "put", "key": "order:5003", "value": "sku:1005x2"}]}
