@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from joinaudit.analyze import analyze
 from joinaudit.expect import CARDINALITIES, Expectations, check
@@ -51,8 +52,8 @@ def main(argv=None) -> int:
         print("joinaudit: give --on, or both --left-on and --right-on", file=sys.stderr)
         return 2
     try:
-        left = read_csv_keys(args.left, left_on, name="left")
-        right = read_csv_keys(args.right, right_on, name="right")
+        left = read_csv_keys(args.left, left_on, name=Path(args.left).stem)
+        right = read_csv_keys(args.right, right_on, name=Path(args.right).stem)
         analysis = analyze(left, right, top=args.top)
     except (OSError, MissingKeyColumn, ValueError) as exc:
         print(f"joinaudit: {exc}", file=sys.stderr)

@@ -40,14 +40,26 @@ def _allowed(observed: str, expected: str) -> bool:
     return observed == expected
 
 
+def _dup_matched(own, other, limit=3) -> str:
+    keys = sorted(k for k, c in own.counts.items() if c > 1 and k in other.counts)
+    shown = ", ".join("|".join(k) + f" x{own.counts[k]}" for k in keys[:limit])
+    more = f" (+{len(keys) - limit} more)" if len(keys) > limit else ""
+    return f"{own.name} keys repeated: {shown}{more}"
+
+
 def check(analysis: JoinAnalysis, exp: Expectations) -> list:
     out = []
     a = analysis
     if exp.cardinality and not _allowed(a.cardinality, exp.cardinality):
+        # name the side whose uniqueness the expectation relied on
+        blame = []
+        if exp.cardinality in ("1:1", "1:N") and a.cardinality in ("N:1", "M:N"):
+            blame.append(_dup_matched(a.left, a.right))
+        if exp.cardinality in ("1:1", "N:1") and a.cardinality in ("1:N", "M:N"):
+            blame.append(_dup_matched(a.right, a.left))
         out.append(Violation(
             "cardinality",
-            f"expected at most {exp.cardinality}, observed {a.cardinality} "
-            f"(left max {a.left.max_multiplicity}/key, right max {a.right.max_multiplicity}/key)",
+            f"expected at most {exp.cardinality}, observed {a.cardinality}; " + "; ".join(blame),
         ))
     if exp.max_fanout is not None and a.fanout > exp.max_fanout:
         out.append(Violation(

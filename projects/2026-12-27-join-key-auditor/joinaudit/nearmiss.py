@@ -2,7 +2,7 @@
 
 A left-only key and a right-only key are a near miss when some normalization
 maps both to the same value: '  42' vs '42', 'ABC' vs 'abc', '0042' vs '42',
-'42.0' vs '42'. Each near miss is attributed to the first rule in RULES that
+'42.0' vs '42'. Each orphan is attributed to the first rule in RULES that
 makes the pair equal, so the report says *why* the keys failed to match.
 Rules are cumulative: 'case' also strips whitespace, and so on down the list.
 """
@@ -10,7 +10,6 @@ Rules are cumulative: 'case' also strips whitespace, and so on down the list.
 from __future__ import annotations
 
 import re
-from collections import defaultdict
 from dataclasses import dataclass
 
 from joinaudit.analyze import JoinAnalysis
@@ -64,30 +63,38 @@ def _apply(rule, key: tuple) -> tuple:
 
 
 def find_near_misses(analysis: JoinAnalysis, limit: int = 20) -> list:
-    """Pair left-only keys with right-only keys that collide after normalization."""
+    """Pair each orphan key with a key on the other side that it equals after normalization.
+
+    Left-only keys are compared with *all* right keys (a mis-formatted '0023'
+    should be reported even though a clean '23' already matches elsewhere), and
+    right-only keys with all left keys. A pair is reported once.
+    """
     left = analysis.left.counts
     right = analysis.right.counts
-    left_only = sorted(k for k in left if k not in right)
-    right_only = [k for k in right if k not in left]
-    claimed_left: set = set()
-    claimed_right: set = set()
     found = []
-    for name, rule in RULES:
-        index = defaultdict(list)
-        for k in right_only:
-            if k not in claimed_right:
-                index[_apply(rule, k)].append(k)
-        for lk in left_only:
-            if lk in claimed_left:
-                continue
-            candidates = sorted(rk for rk in index.get(_apply(rule, lk), []) if rk not in claimed_right)
-            if not candidates:
-                continue
-            rk = candidates[0]
-            claimed_left.add(lk)
-            claimed_right.add(rk)
-            found.append(NearMiss(name, lk, rk, left[lk], right[rk]))
-    found.sort(key=lambda m: (-(m.left_rows + m.right_rows), m.left_key))
+    seen: set = set()
+
+    def scan(orphans, others, orphan_is_left):
+        done: set = set()
+        for name, rule in RULES:
+            index: dict = {}
+            for k in sorted(others):
+                index.setdefault(_apply(rule, k), k)
+            for ok in orphans:
+                if ok in done:
+                    continue
+                target = index.get(_apply(rule, ok))
+                if target is None:
+                    continue
+                done.add(ok)
+                lk, rk = (ok, target) if orphan_is_left else (target, ok)
+                if (lk, rk) not in seen:
+                    seen.add((lk, rk))
+                    found.append(NearMiss(name, lk, rk, left[lk], right[rk]))
+
+    scan(sorted(k for k in left if k not in right), right.keys(), True)
+    scan(sorted(k for k in right if k not in left), left.keys(), False)
+    found.sort(key=lambda m: (-(m.left_rows + m.right_rows), m.left_key, m.right_key))
     return found[:limit]
 
 
