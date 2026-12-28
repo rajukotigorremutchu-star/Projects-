@@ -38,8 +38,10 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="extra column group to permute jointly (repeatable)")
     r.add_argument("--drop", action="append", default=[], metavar="COL",
                    help="exclude a column from training and scoring (repeatable)")
-    r.add_argument("--max-share", type=float, default=0.8,
+    r.add_argument("--max-share", type=float, default=0.5,
                    help="flag a single column whose importance is this share of the lift")
+    r.add_argument("--tolerance", type=float, default=0.001,
+                   help="effects inside +/- this many metric units count as no effect")
     r.add_argument("--fail-on-dominant", action="store_true", help="exit 1 if any column is flagged dominant")
     r.add_argument("--json", action="store_true", help="print the report as JSON")
     return p
@@ -75,6 +77,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if not 0 < args.max_share:
             raise ValueError("--max-share must be positive")
+        if args.tolerance < 0:
+            raise ValueError("--tolerance must not be negative")
         train = load_csv(args.train, args.label, args.drop)
         test = load_csv(args.test, args.label, args.drop)
         check_same_features(train, test)
@@ -84,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
             model.predict_proba, test, get_metric(args.metric),
             repeats=args.repeats, seed=args.seed,
             group_threshold=None if args.no_auto_groups else args.group_threshold,
-            extra_groups=groups, max_share=args.max_share,
+            extra_groups=groups, max_share=args.max_share, tolerance=args.tolerance,
         )
     except (DataError, ValueError, OSError) as exc:
         print(f"permimp: {exc}", file=sys.stderr)

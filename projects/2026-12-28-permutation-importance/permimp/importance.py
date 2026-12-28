@@ -6,10 +6,15 @@ values inside the group stay together), rescore, and record how much worse
 the metric got. Repeating with different permutations gives a spread; the
 5th-95th percentile range of the repeats decides the verdict:
 
-    helps     whole range above 0 (shuffling consistently hurts the model)
-    no effect range includes 0
-    hurts     whole range below 0 (the model does better without it,
-              usually noise it overfitted)
+    helps     whole range above ``tolerance`` (shuffling consistently hurts
+              the model)
+    no effect range reaches into [-tolerance, tolerance]
+    hurts     whole range below ``-tolerance`` (the model does better
+              without it, usually noise it overfitted)
+
+``tolerance`` (default 0.001 metric units) keeps a column whose every
+repeat moves the score by a rounding-level amount from being called
+"helps" or "hurts".
 
 Two extra flags:
 
@@ -89,6 +94,7 @@ class Importance:
     drops: list[float]
     lift: float
     max_share: float
+    tolerance: float = 0.001
     mean: float = 0.0
     std: float = 0.0
     low: float = 0.0
@@ -104,9 +110,9 @@ class Importance:
         self.low = percentile(self.drops, 0.05)
         self.high = percentile(self.drops, 0.95)
         self.share = self.mean / self.lift if self.lift > 1e-12 else None
-        if self.low > 0:
+        if self.low > self.tolerance:
             self.verdict = "helps"
-        elif self.high < 0:
+        elif self.high < -self.tolerance:
             self.verdict = "hurts"
         else:
             self.verdict = "no effect"
@@ -150,7 +156,8 @@ def permutation_importance(
     column_sets: list[tuple[str, ...]],
     repeats: int = 30,
     seed: int = 0,
-    max_share: float = 0.8,
+    max_share: float = 0.5,
+    tolerance: float = 0.001,
 ) -> tuple[float, list[Importance]]:
     if repeats < 2:
         raise ValueError("repeats must be at least 2 to measure spread")
@@ -164,7 +171,7 @@ def permutation_importance(
         for r in range(repeats):
             rng = random.Random(f"{seed}:{name}:{r}")
             drops.append(metric.drop(baseline, metric(ds.y, predict(permute_columns(ds.X, idx, rng)))))
-        results.append(Importance(name, tuple(cols), drops, lift, max_share))
+        results.append(Importance(name, tuple(cols), drops, lift, max_share, tolerance))
     _flag_masked(results)
     return baseline, results
 
@@ -186,7 +193,8 @@ def audit(
     seed: int = 0,
     group_threshold: float | None = 0.8,
     extra_groups: list[tuple[str, ...]] = (),
-    max_share: float = 0.8,
+    max_share: float = 0.5,
+    tolerance: float = 0.001,
 ) -> dict:
     """Single-column importances plus correlated and user-given groups."""
     for g in extra_groups:
@@ -198,7 +206,7 @@ def audit(
         if tuple(g) not in groups and len(g) > 1:
             groups.append(tuple(g))
     sets = [(f,) for f in ds.features] + groups
-    baseline, results = permutation_importance(predict, ds, metric, sets, repeats, seed, max_share)
+    baseline, results = permutation_importance(predict, ds, metric, sets, repeats, seed, max_share, tolerance)
     results.sort(key=lambda r: (-r.mean, r.name))
     return {
         "metric": metric.name,
@@ -209,6 +217,7 @@ def audit(
         "chance": metric.chance(ds.y),
         "lift": metric.lift(baseline, ds.y),
         "max_share": max_share,
+        "tolerance": tolerance,
         "groups": ["+".join(g) for g in groups],
         "importances": results,
         "dominant": [r.name for r in results if "dominant" in r.flags],
