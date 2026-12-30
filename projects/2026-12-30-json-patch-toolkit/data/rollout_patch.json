@@ -1,0 +1,10 @@
+[
+  {"op": "test", "path": "/image", "value": "registry.local/orders-api:1.8.2"},
+  {"op": "replace", "path": "/image", "value": "registry.local/orders-api:1.9.0"},
+  {"op": "add", "path": "/env/REFUND_LIMIT_EUR", "value": 500},
+  {"op": "replace", "path": "/env/FEATURE_REFUNDS", "value": true},
+  {"op": "add", "path": "/routes/2", "value": {"path": "/orders/{id}/refunds", "methods": ["POST"]}},
+  {"op": "add", "path": "/routes/1/methods/-", "value": "PATCH"},
+  {"op": "copy", "from": "/annotations/team~1owner", "path": "/env/OWNER"},
+  {"op": "move", "from": "/annotations/cost~0center", "path": "/env/COST_CENTER"}
+]

@@ -1,0 +1,21 @@
+{
+  "service": "orders-api",
+  "replicas": 5,
+  "image": "registry.local/orders-api:1.9.0",
+  "env": {
+    "LOG_LEVEL": "info",
+    "DB_POOL_SIZE": 20,
+    "FEATURE_REFUNDS": true,
+    "REFUND_LIMIT_EUR": 500
+  },
+  "ports": [8080, 9090],
+  "routes": [
+    {"path": "/orders", "methods": ["GET", "POST"]},
+    {"path": "/orders/{id}", "methods": ["GET", "PATCH"]},
+    {"path": "/orders/{id}/refunds", "methods": ["POST"]},
+    {"path": "/health", "methods": ["GET"]}
+  ],
+  "annotations": {
+    "team/owner": "payments"
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"op": "replace", "path": "/env/LOG_LEVEL", "value": "debug"},
+  {"op": "remove", "path": "/routes/07"}
+]
