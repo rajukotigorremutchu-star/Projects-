@@ -1,0 +1,20 @@
+{
+  "service": "orders-api",
+  "replicas": 3,
+  "image": "registry.local/orders-api:1.8.2",
+  "env": {
+    "LOG_LEVEL": "info",
+    "DB_POOL_SIZE": 10,
+    "FEATURE_REFUNDS": false
+  },
+  "ports": [8080, 9090],
+  "routes": [
+    {"path": "/orders", "methods": ["GET", "POST"]},
+    {"path": "/orders/{id}", "methods": ["GET"]},
+    {"path": "/health", "methods": ["GET"]}
+  ],
+  "annotations": {
+    "team/owner": "payments",
+    "cost~center": "cc-114"
+  }
+}
