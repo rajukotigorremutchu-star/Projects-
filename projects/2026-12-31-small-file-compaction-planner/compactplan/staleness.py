@@ -9,8 +9,9 @@ silently drop the new data. So each job is re-checked input by input:
 - ``changed``: an input's size or modification time differs from the plan.
 
 A job with any missing or changed input is *stale* and must be re-planned.
-New files that appeared in a job's partition do not make it stale (they are
-not touched), but they are reported because the partition may be hot again.
+Files written to a job's partition after the plan that the plan does not
+rewrite (new files, or rewrites of files outside the selected jobs) do not
+make it stale, but they are reported because the partition may be hot again.
 """
 
 from __future__ import annotations
@@ -71,5 +72,5 @@ def render_checks(checks: list[JobCheck]) -> str:
         for path in c.changed:
             lines.append(f"      changed  {path}")
         if c.new_in_partition:
-            lines.append(f"      note: {len(c.new_in_partition)} new file(s) in partition since plan")
+            lines.append(f"      note: {len(c.new_in_partition)} file(s) written to partition since plan, outside this job")
     return "\n".join(lines)
